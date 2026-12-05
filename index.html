@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Chopish Wedding 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Jost:wght@400;500&display=swap">
+<style>
+/* Layout: a tide-chart page — sea-mist ground, Breton navy ink, marinière stripes as dividers, ochre junk sails as the single warm accent */
+:root {
+  --bg: #eef2f2;          /* morning mist over the gulf */
+  --surface: #e0e7e8;
+  --fg: #13233a;          /* Breton navy */
+  --muted: #546474;       /* granite */
+  --sea: #24527d;         /* gulf water */
+  --sail: #b9532c;        /* ochre-red sail */
+  --line: #c9d3d6;
+  --stripe: #1b3354;
+  --display: "Cormorant", "Didot", Georgia, serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --ui: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0c1626; --surface: #13213a; --fg: #e7eef3; --muted: #9aabbd; --sea: #79a9d6;
+  --sail: #e0794a; --line: #23344f; --stripe: #c9d7e6; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0c1626; --surface: #13213a; --fg: #e7eef3; --muted: #9aabbd; --sea: #79a9d6;
+  --sail: #e0794a; --line: #23344f; --stripe: #c9d7e6; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1.1rem; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem; font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; scrollbar-width: none; }
+nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+nav a:hover, nav a:focus-visible { color: var(--sail); outline: none; }
+
+/* marinière stripes */
+.stripes { height: 14px; background: repeating-linear-gradient(180deg, var(--stripe) 0 3px, transparent 3px 7px); opacity: .9; }
+
+header.hero { text-align: center; padding-block: 3.5rem 0; overflow: hidden; }
+.eyebrow { font-family: var(--ui); font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--sea); }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 12vw, 7rem); line-height: .9; margin: .6rem 0 .4rem; text-wrap: balance; letter-spacing: -.01em; }
+h1 em { font-style: italic; color: var(--sail); }
+.hero p.date { font-size: 1.25rem; font-style: italic; color: var(--muted); margin: .6rem 0 0; }
+.countdown { display: inline-flex; gap: 1.6rem; margin-top: 1.6rem; font-family: var(--ui); font-variant-numeric: tabular-nums; }
+.countdown div { display: grid; } .countdown b { font-size: 1.9rem; font-weight: 500; } .countdown small { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.scene { display: block; width: 100%; max-width: 100%; height: auto; margin-top: 2rem; }
+.junk { animation: bob 7s ease-in-out infinite; transform-origin: 400px 190px; }
+.waves { animation: drift 12s linear infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(4px) rotate(1deg); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .junk, .waves { animation: none; } }
+
+section { padding-block: 4rem; scroll-margin-top: 3.5rem; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.05; margin: .3rem 0 1.4rem; text-wrap: balance; }
+h3 { font-family: var(--ui); font-weight: 500; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .4rem; color: var(--sea); }
+p { max-width: 65ch; margin: 0 0 1rem; }
+.tbc { background: color-mix(in srgb, var(--sail) 14%, transparent); border-bottom: 1px dashed var(--sail); padding: 0 .2em; font-style: italic; }
+
+.timeline { display: grid; border-left: 2px dotted var(--sea); margin-left: .5rem; }
+.event { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0 0 2rem 1.6rem; position: relative; }
+.event::before { content: ""; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--sea); }
+.event.feature::before { background: var(--sail); border-color: var(--sail); }
+.event time { font-family: var(--ui); font-variant-numeric: tabular-nums; color: var(--muted); padding-top: .2rem; }
+.event div { min-width: 0; } .event h4 { font-family: var(--display); font-weight: 500; font-size: 1.7rem; margin: 0 0 .1rem; } .event p { margin: 0; color: var(--muted); }
+.event.feature h4 { color: var(--sail); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.4rem; }
+.grid > div { min-width: 0; }
+.panel { background: var(--surface); padding: 1.8rem; border-top: 3px solid var(--stripe); }
+
+.faq details { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+.faq summary { cursor: pointer; font-size: 1.15rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--ui); color: var(--sail); }
+.faq details[open] summary::after { content: "−"; }
+.faq summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; }
+.faq details p { margin: .7rem 0 0; color: var(--muted); }
+
+.rsvp { text-align: center; background: var(--surface); }
+.rsvp p { margin-inline: auto; }
+.contact { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: .6rem; font-family: var(--ui); }
+.contact code { font-family: var(--ui); font-size: 1rem; user-select: all; border-bottom: 1px solid var(--sea); }
+button { font-family: var(--ui); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; background: var(--fg); color: var(--bg); border: 0; padding: .7rem 1.2rem; cursor: pointer; }
+button:hover { background: var(--sail); }
+button:focus-visible { outline: 2px solid var(--sail); outline-offset: 3px; }
+footer { text-align: center; padding-block: 2.4rem; color: var(--muted); font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 520px) { .event { grid-template-columns: 1fr; gap: .1rem; } .countdown { gap: 1rem; } }
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <a href="#story">Our story</a><a href="#day">The day</a><a href="#venue">Venue</a><a href="#stay">Stay</a><a href="#dress">Dress code</a><a href="#faq">FAQ</a><a href="#rsvp">RSVP</a>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Together with their families</div>
+    <h1>Chopish<br><em>Wedding</em> 2027</h1>
+    <p class="date"><span class="tbc">Date to be announced</span> · <span class="tbc">Venue, region</span></p>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+  </div>
+  <svg class="scene" viewBox="0 0 800 260" role="img" aria-label="A Chinese junk with ochre sails floating among the islands of the Golfe du Morbihan">
+    <!-- islands of the gulf -->
+    <path d="M0 175 Q60 150 120 168 Q170 158 220 172 L220 190 L0 190 Z" fill="var(--sea)" opacity=".22"/>
+    <path d="M520 178 Q570 146 630 160 Q690 150 740 170 Q770 166 800 174 L800 190 L520 190 Z" fill="var(--sea)" opacity=".22"/>
+    <path d="M610 170 Q650 130 690 158 L690 186 L610 186 Z" fill="var(--sea)" opacity=".14"/>
+    <!-- pine silhouettes on the island -->
+    <g fill="var(--sea)" opacity=".3"><circle cx="640" cy="150" r="9"/><circle cx="655" cy="146" r="11"/><circle cx="672" cy="152" r="8"/></g>
+    <!-- junk -->
+    <g class="junk">
+      <path d="M300 186 Q310 206 350 210 L470 210 Q500 206 512 182 L498 186 L312 190 Z" fill="var(--fg)"/>
+      <path d="M498 186 L518 168 L522 182 Z" fill="var(--fg)"/>
+      <line x1="372" y1="190" x2="372" y2="52" stroke="var(--fg)" stroke-width="3"/>
+      <line x1="448" y1="190" x2="448" y2="84" stroke="var(--fg)" stroke-width="3"/>
+      <line x1="325" y1="190" x2="325" y2="118" stroke="var(--fg)" stroke-width="2.5"/>
+      <!-- battened sails -->
+      <path d="M372 54 Q330 62 312 76 L300 176 L374 176 Z" fill="var(--sail)"/>
+      <path d="M448 86 Q414 92 398 104 L392 176 L450 176 Z" fill="var(--sail)" opacity=".9"/>
+      <path d="M325 120 Q300 126 290 136 L286 176 L327 176 Z" fill="var(--sail)" opacity=".8"/>
+      <g stroke="var(--bg)" stroke-width="1.6" opacity=".75">
+        <line x1="309" y1="96" x2="373" y2="92"/><line x1="306" y1="116" x2="373" y2="113"/><line x1="304" y1="136" x2="373" y2="134"/><line x1="302" y1="156" x2="373" y2="155"/>
+        <line x1="397" y1="122" x2="449" y2="120"/><line x1="395" y1="140" x2="449" y2="139"/><line x1="394" y1="158" x2="449" y2="157"/>
+        <line x1="289" y1="150" x2="326" y2="149"/><line x1="288" y1="164" x2="326" y2="163"/>
+      </g>
+      <!-- Gwenn ha Du pennant -->
+      <path d="M372 52 L396 57 L372 62 Z" fill="var(--fg)"/>
+    </g>
+    <!-- water -->
+    <rect x="0" y="198" width="800" height="62" fill="var(--sea)" opacity=".16"/>
+    <g class="waves" fill="none" stroke="var(--sea)" stroke-width="2" opacity=".6">
+      <path d="M0 206 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+      <path d="M20 226 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" opacity=".6"/>
+    </g>
+  </svg>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+
+<main>
+<section id="story"><div class="wrap">
+  <div class="eyebrow">How it began</div>
+  <h2>Our story</h2>
+  <p><span class="tbc">A few lines on how you met, the proposal, and why you chose this place.</span> We can't wait to celebrate with the people who matter most to us, between the islands and the tides.</p>
+</div></section>
+
+<section id="day"><div class="wrap">
+  <div class="eyebrow">Order of the day</div>
+  <h2>The day</h2>
+  <div class="timeline">
+    <div class="event"><time class="tbc">15:00</time><div><h4>Ceremony</h4><p><span class="tbc">Location on the estate</span>. Please arrive 20 minutes early.</p></div></div>
+    <div class="event"><time class="tbc">16:30</time><div><h4>Vin d'honneur</h4><p>Drinks and canapés outside while photos are taken.</p></div></div>
+    <div class="event feature"><time class="tbc">19:30</time><div><h4>Dinner in the stone barn</h4><p>A candlelit banquet in the barn, with speeches between courses.</p></div></div>
+    <div class="event"><time class="tbc">22:30</time><div><h4>First dance &amp; party</h4><p>Dancing late into the night.</p></div></div>
+    <div class="event"><time class="tbc">Next day</time><div><h4>Brunch</h4><p><span class="tbc">Optional — confirm if you're hosting one</span>.</p></div></div>
+  </div>
+</div></section>
+
+<section id="venue"><div class="wrap">
+  <div class="eyebrow">Where</div>
+  <h2>Venue &amp; getting there</h2>
+  <div class="grid">
+    <div><h3>The venue</h3><p><span class="tbc">Venue name, full address</span>. The ceremony, drinks and dinner all take place on site, with dinner in the estate's stone barn.</p></div>
+    <div><h3>By train</h3><p><span class="tbc">Nearest station and journey time from Paris</span>. We'll arrange a shuttle from the station.</p></div>
+    <div><h3>By car</h3><p><span class="tbc">Directions and parking details</span>.</p></div>
+  </div>
+</div></section>
+
+<section id="stay"><div class="wrap">
+  <div class="eyebrow">Where to sleep</div>
+  <h2>Accommodation</h2>
+  <div class="grid">
+    <div class="panel"><h3>On site</h3><p><span class="tbc">Number of rooms and how they're allocated</span>.</p></div>
+    <div class="panel"><h3>Nearby</h3><p><span class="tbc">Two or three hotels or gîtes with distance and a booking code if you have one</span>.</p></div>
+  </div>
+</div></section>
+
+<section id="dress"><div class="wrap">
+  <div class="eyebrow">What to wear</div>
+  <h2>Dress code</h2>
+  <p><span class="tbc">Formal / cocktail</span>. Breton evenings by the sea turn cool quickly, so bring a jacket or shawl for after dark.</p>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <div class="eyebrow">Good to know</div>
+  <h2>Questions</h2>
+  <details><summary>Are children welcome?</summary><p><span class="tbc">Your answer here.</span></p></details>
+  <details><summary>Can I bring a plus-one?</summary><p>Your invitation lists everyone included. Please get in touch if anything is unclear.</p></details>
+  <details><summary>Do you have a gift list?</summary><p><span class="tbc">Link or details for your gift list or honeymoon fund.</span></p></details>
+  <details><summary>I have dietary requirements</summary><p>Let us know when you RSVP and we'll pass it to the caterer.</p></details>
+  <details><summary>Will there be transport back to the hotels?</summary><p><span class="tbc">Shuttle times at the end of the night.</span></p></details>
+</div></section>
+
+<section id="rsvp" class="rsvp"><div class="wrap">
+  <div class="eyebrow">Kindly reply by <span class="tbc">date</span></div>
+  <h2>RSVP</h2>
+  <p>Tell us who's coming, any dietary needs, and whether you'll need the shuttle.</p>
+  <div class="contact"><code id="email">hugueschopard@gmail.com</code><button id="copy" type="button">Copy email</button></div>
+</div></section>
+</main>
+
+<div class="stripes" aria-hidden="true"></div>
+<footer>Chopish · Kenavo · 2027</footer>
+
+<script>
+// Set the wedding date here once confirmed, e.g. "2027-06-19T15:00:00+02:00"
+const WEDDING_DATE = null;
+const cd = document.getElementById('countdown');
+function tick() {
+  if (!WEDDING_DATE) { cd.hidden = true; return; }
+  const ms = new Date(WEDDING_DATE) - Date.now();
+  if (ms <= 0) { cd.innerHTML = '<div><b>Today</b></div>'; return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+  cd.innerHTML = `<div><b>${d}</b><small>days</small></div><div><b>${h}</b><small>hours</small></div><div><b>${m}</b><small>minutes</small></div>`;
+}
+tick(); setInterval(tick, 30000);
+const btn = document.getElementById('copy');
+btn.addEventListener('click', () => {
+  const t = document.getElementById('email').textContent;
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy email', 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(sel); else sel();
+  function sel() { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+</script>
+
+</body>
+</html>
