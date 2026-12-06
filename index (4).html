@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<script>
+// Language: saved choice, else French unless the browser is set to English
+(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}
+if(l!=='en'&&l!=='fr'){l=/^en/i.test(navigator.language||'')?'en':'fr'}
+document.documentElement.dataset.lang=l;document.documentElement.lang=l;})();
+</script>
+<title>Chopish Wedding 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&amp;family=Jost:wght@400;500&amp;display=swap">
+<style>
+/* Layout: a tide-chart page — sea-mist ground, Breton navy ink, marinière stripes as dividers, ochre junk sails as the single warm accent */
+:root {
+  --bg: #eef2f2;          /* morning mist over the gulf */
+  --surface: #e0e7e8;
+  --fg: #13233a;          /* Breton navy */
+  --muted: #546474;       /* granite */
+  --sea: #24527d;         /* gulf water */
+  --sail: #b9532c;        /* ochre-red sail */
+  --line: #c9d3d6;
+  --stripe: #1b3354;
+  --scene-filter: none;
+  --display: "Cormorant", "Didot", Georgia, serif;
+  --body: "Source Serif 4", Georgia, serif;
+  --ui: "Jost", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1.1rem; line-height: 1.65; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem; font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; scrollbar-width: none; }
+nav a { color: var(--muted); text-decoration: none; white-space: nowrap; }
+nav a:hover, nav a:focus-visible { color: var(--sail); outline: none; }
+
+/* marinière stripes */
+.stripes { height: 14px; background: repeating-linear-gradient(180deg, var(--stripe) 0 3px, transparent 3px 7px); opacity: .9; }
+
+header.hero { text-align: center; padding-block: 3.5rem 0; overflow: hidden; }
+.eyebrow { font-family: var(--ui); font-size: .78rem; letter-spacing: .28em; text-transform: uppercase; color: var(--sea); }
+h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3.2rem, 12vw, 7rem); line-height: .9; margin: .6rem 0 .4rem; text-wrap: balance; letter-spacing: -.01em; }
+h1 em { font-style: italic; color: var(--sail); }
+.hero p.date { font-size: 1.25rem; font-style: italic; color: var(--muted); margin: .6rem auto 0; }
+.countdown { display: inline-flex; gap: 1.6rem; margin-top: 1.6rem; font-family: var(--ui); font-variant-numeric: tabular-nums; }
+.countdown div { display: grid; } .countdown b { font-size: 1.9rem; font-weight: 500; } .countdown small { font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+/* watercolour scene: stacked layers moved in depth by the cursor */
+.scene { position: relative; width: 100%; max-width: 1600px; margin: 1.5rem auto 1rem; aspect-ratio: 1200 / 420; min-height: 280px; overflow: hidden; filter: var(--scene-filter); touch-action: pan-y;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect; }
+.layer { position: absolute; top: 0; bottom: 0; left: -4%; right: -4%; will-change: transform; }
+.layer > div, #junkMove > div { position: absolute; inset: 0; }
+.layer svg { display: block; width: 100%; height: 100%; }
+#junkMove { transform-origin: 50% 82%; will-change: transform; }
+.bob { animation: bob 6s ease-in-out infinite; transform-origin: 50% 82%; }
+.bob-slow { animation: bob2 9s ease-in-out infinite; }
+.drift { animation: drift 16s ease-in-out infinite alternate; }
+.drift.rev { animation-duration: 12s; animation-direction: alternate-reverse; }
+.drift-slow { animation: drift2 60s ease-in-out infinite alternate; }
+.bird { transform-box: fill-box; transform-origin: 50% 70%; animation: flap 1.4s ease-in-out infinite; }
+.bird.b2 { animation-delay: -.5s; } .bird.b3 { animation-delay: -.9s; animation-duration: 1.7s; }
+.paper { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; opacity: .55; }
+.scene-hint { text-align: center; max-width: none; margin: .2rem 0 1.2rem; font-family: var(--ui); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+@media (hover: hover) { .hint-touch { display: none; } }
+@media (hover: none) { .hint-mouse { display: none; } }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(5px) rotate(1.2deg); } }
+@keyframes bob2 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@keyframes drift { from { transform: translateX(-18px); } to { transform: translateX(18px); } }
+@keyframes drift2 { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+.wave { transform-box: fill-box; animation: wave .7s ease-in-out infinite alternate; }
+.wave.l { transform-origin: 100% 100%; }
+.wave.r { transform-origin: 0% 100%; animation-delay: -.35s; }
+@keyframes wave { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
+.buoy { transform-box: fill-box; transform-origin: 50% 100%; animation: rock 4.5s ease-in-out infinite; }
+@keyframes rock { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(1.5px); } }
+@keyframes flap { 0%,100% { transform: scaleY(1); } 50% { transform: scaleY(-.4); } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bob, .bob-slow, .drift, .drift-slow, .bird, .wave, .buoy { animation: none; } }
+
+section { padding-block: 4rem; scroll-margin-top: 3.5rem; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1.05; margin: .3rem 0 1.4rem; text-wrap: balance; }
+h3 { font-family: var(--ui); font-weight: 500; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 .4rem; color: var(--sea); }
+p { max-width: 65ch; margin: 0 0 1rem; }
+.soon { font-style: italic; color: var(--muted); }
+main a { color: var(--sea); text-underline-offset: 3px; }
+main a:hover { color: var(--sail); }
+.tbc { background: color-mix(in srgb, var(--sail) 14%, transparent); border-bottom: 1px dashed var(--sail); padding: 0 .2em; font-style: italic; }
+
+.timeline { display: grid; border-left: 2px dotted var(--sea); margin-left: .5rem; }
+.event { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: 0 0 2rem 1.6rem; position: relative; }
+.event::before { content: ""; position: absolute; left: -7px; top: .55rem; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--sea); }
+.event.feature::before { background: var(--sail); border-color: var(--sail); }
+.event time { font-family: var(--ui); font-variant-numeric: tabular-nums; color: var(--muted); padding-top: .2rem; align-self: start; justify-self: start; }
+.event div { min-width: 0; } .event h4 { font-family: var(--display); font-weight: 500; font-size: 1.7rem; margin: 0 0 .1rem; } .event p { margin: 0; color: var(--muted); }
+.event.feature h4 { color: var(--sail); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.4rem; }
+.grid > div { min-width: 0; }
+.panel { background: var(--surface); padding: 1.8rem; border-top: 3px solid var(--stripe); }
+
+.faq details { border-bottom: 1px solid var(--line); padding-block: 1rem; }
+.faq summary { cursor: pointer; font-size: 1.15rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-family: var(--ui); color: var(--sail); }
+.faq details[open] summary::after { content: "−"; }
+.faq summary:focus-visible { outline: 2px solid var(--sea); outline-offset: 4px; }
+.faq details p { margin: .7rem 0 0; color: var(--muted); }
+
+.rsvp { text-align: center; background: var(--surface); }
+.rsvp p { margin-inline: auto; }
+.contact { display: inline-flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: .6rem; font-family: var(--ui); }
+.contact code { font-family: var(--ui); font-size: 1rem; user-select: all; border-bottom: 1px solid var(--sea); }
+button { font-family: var(--ui); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; background: var(--fg); color: var(--bg); border: 0; padding: .7rem 1.2rem; cursor: pointer; }
+button:hover { background: var(--sail); }
+button:focus-visible { outline: 2px solid var(--sail); outline-offset: 3px; }
+footer { text-align: center; padding-block: 2.4rem; color: var(--muted); font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; }
+@media (max-width: 520px) { .event { grid-template-columns: 1fr; gap: .1rem; } .countdown { gap: 1rem; } }
+
+/* bilingual text: only the active language shows */
+:root[data-lang="fr"] .en, :root[data-lang="en"] .fr { display: none !important; }
+nav .navbar { display: flex; align-items: center; gap: 1rem; padding-block: 0; overflow: visible; }
+nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem; scrollbar-width: none; min-width: 0; flex: 1; }
+.langs { display: flex; flex: none; border: 1px solid var(--line); }
+.langs button { background: transparent; color: var(--muted); padding: .35rem .6rem; font-size: .72rem; letter-spacing: .12em; }
+.langs button:hover { background: transparent; color: var(--sail); }
+.langs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+/* edit mode (open the site with #edition at the end of the address) */
+:root.editing [contenteditable="true"] { outline: 1px dashed transparent; outline-offset: 3px; border-radius: 2px; cursor: text; }
+:root.editing [contenteditable="true"]:hover { outline-color: var(--muted); }
+:root.editing [contenteditable="true"]:focus { outline: 2px solid var(--sail); background: color-mix(in srgb, var(--sail) 6%, transparent); }
+:root.editing .en::before, :root.editing .fr::before { font-family: var(--ui); font-size: .6rem; font-weight: 500; font-style: normal; letter-spacing: .08em; text-transform: none; vertical-align: .15em; padding: .05rem .3rem; margin-right: .35rem; border-radius: 2px; background: var(--surface); color: var(--muted); }
+:root.editing .en::before { content: "EN"; }
+:root.editing .fr::before { content: "FR"; }
+:root.editing .fr + .en, :root.editing .en + .fr { margin-left: .4rem; }
+:root.editing p.en + p.fr, :root.editing p.fr + p.en { margin-left: 0; }
+:root.editing .langs, :root.editing .scene-hint { display: none; }
+:root.editing body { padding-bottom: 7rem; }
+.editbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--fg); color: var(--bg); font-family: var(--ui); font-size: .85rem;
+  padding-block: .8rem calc(.8rem + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); box-shadow: 0 -4px 20px rgba(0,0,0,.15); }
+.editbar .in { max-width: 980px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.editbar p { margin: 0; flex: 1 1 22rem; min-width: 0; max-width: none; line-height: 1.4; }
+.editbar strong { color: var(--sail); }
+.editbar .btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+.editbar button { background: var(--sail); color: #fff; }
+.editbar button.ghost { background: transparent; color: var(--bg); border: 1px solid color-mix(in srgb, var(--bg) 40%, transparent); }
+.editbar .msg { flex-basis: 100%; color: color-mix(in srgb, var(--bg) 80%, var(--sail)); }
+
+/* weekend chips in the hero */
+.wk-chips { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; font-family: var(--ui); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.wk-chip { display: inline-flex; gap: .5rem; align-items: baseline; padding: .4rem .8rem; border: 1px solid var(--line); color: var(--muted); }
+.wk-chip b { font-weight: 500; color: var(--fg); }
+.wk-chip.main { border-color: var(--sail); }
+.wk-chip.main b { color: var(--sail); }
+
+/* weather panel under the drawing */
+.wx { padding-block: .5rem 2rem; text-align: left; }
+.wx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .8rem; }
+.wx-head h3 { margin: 0; }
+.wx-chip { font-family: var(--ui); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.wx-chip.live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3f9d6b; margin-right: .45rem; vertical-align: .05em; }
+.wx-tiles { display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .4rem; scrollbar-width: thin; }
+.wx-tile { flex: 1 0 4.4rem; display: grid; justify-items: center; gap: .15rem; padding: .55rem .3rem .5rem; background: var(--surface); color: var(--fg); border: 1px solid transparent; font-family: var(--ui); font-size: .72rem; letter-spacing: .04em; text-transform: none; cursor: pointer; font-variant-numeric: tabular-nums; }
+.wx-tile:hover { background: var(--surface); border-color: var(--line); }
+.wx-tile[aria-pressed="true"] { border-color: var(--sail); background: var(--bg); }
+.wx-tile small { color: var(--muted); font-size: .68rem; }
+.wx-tile b { font-weight: 500; font-size: .95rem; }
+.wx-tile .ev { color: var(--sail); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; min-height: 1em; }
+.wx-tile svg { width: 30px; height: 30px; }
+.wx-detail { margin: .8rem 0 .3rem; font-size: 1rem; }
+.wx-sum { margin: 0; font-size: .92rem; color: var(--muted); }
+.wx-ic-sun { fill: #e6a531; } .wx-ic-ray { stroke: #e6a531; } .wx-ic-cloud { fill: #b9c6d4; } .wx-ic-cloud2 { fill: #8fa1b5; } .wx-ic-rain { stroke: #4f7fb8; } .wx-ic-bolt { fill: #e6a531; }
+
+/* weekend cards */
+.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
+.day.sunday { grid-column: 1 / -1; }
+.day.sunday ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2.4rem; row-gap: .7rem; }
+@media (max-width: 640px) { .days { grid-template-columns: 1fr; } .day.sunday ul { grid-template-columns: 1fr; } }
+.day { background: var(--surface); padding: 1.6rem; border-top: 3px solid var(--stripe); min-width: 0; }
+.day.main { border-top-color: var(--sail); }
+.day-date { font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
+.day-date b { font-family: var(--display); font-size: 2.6rem; font-weight: 500; letter-spacing: 0; color: var(--fg); vertical-align: -.25em; margin: 0 .1rem; }
+.day.main .day-date b { color: var(--sail); }
+.day h3 { font-family: var(--display); font-size: 1.7rem; letter-spacing: 0; text-transform: none; color: var(--fg); margin: 0 0 .5rem; font-weight: 500; }
+.day ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .5rem; font-size: 1rem; }
+.day p { font-size: 1rem; }
+
+/* map */
+.map-wrap { margin-top: 2.4rem; }
+.map-legend { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .7rem; }
+.map-btn { display: inline-flex; align-items: center; gap: .45rem; background: transparent; color: var(--fg); border: 1px solid var(--line); padding: .45rem .8rem; font-size: .72rem; }
+.map-btn:hover { background: var(--surface); color: var(--fg); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.dot.church { background: #1b3354; } .dot.domaine { background: #c9552f; } .dot.station { background: #6b7d90; }
+.faq-fun { margin-top: 2.2rem; margin-bottom: .2rem; }
+.map-btn[aria-pressed="true"] { border-color: var(--fg); background: var(--surface); }
+.gmap-scroll { overflow-x: auto; border: 1px solid var(--line); background: #eef1ea; }
+.gmap { display: block; width: 100%; min-width: 640px; height: auto; }
+.gm-water { font-family: var(--display); font-style: italic; fill: #3f6690; text-anchor: middle; letter-spacing: .02em; }
+.gm-town { font-family: var(--ui); fill: #3b4b5c; letter-spacing: .03em; }
+.gm-town.it { font-style: italic; fill: #6d7d8e; }
+.gm-route-bg { fill: none; stroke: #fbfaf6; stroke-width: 7; stroke-linecap: round; opacity: .8; }
+.gm-route { fill: none; stroke: #c9552f; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 9; animation: gmflow 1.6s linear infinite; }
+.gm-route-label { font-family: var(--ui); font-size: 13px; fill: #c9552f; font-style: italic; }
+@keyframes gmflow { to { stroke-dashoffset: -22; } }
+.gm-pin { cursor: pointer; outline: none; }
+.gm-pin .gm-dot { stroke: #fff; stroke-width: 3; }
+.gm-pin.church .gm-dot { fill: #1b3354; } .gm-pin.domaine .gm-dot { fill: #c9552f; } .gm-pin.station .gm-dot { fill: #6b7d90; }
+.gm-pin .gm-halo { fill: #c9552f; opacity: 0; transition: opacity .2s; }
+.gm-pin.church .gm-halo { fill: #1b3354; } .gm-pin.station .gm-halo { fill: #6b7d90; }
+.gm-pin.on .gm-halo, .gm-pin:hover .gm-halo, .gm-pin:focus-visible .gm-halo { opacity: .22; }
+.gm-pin.on .gm-halo { animation: gmpulse 1.8s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes gmpulse { 0% { transform: scale(.7); opacity: .35; } 100% { transform: scale(1.6); opacity: 0; } }
+.gm-label { font-family: var(--ui); font-size: 15px; font-weight: 500; fill: #13233a; paint-order: stroke; stroke: #fbfaf6; stroke-width: 4px; stroke-linejoin: round; }
+.gm-north text, .gm-scale text { font-family: var(--ui); fill: #13233a; }
+.gm-infos { margin-top: .9rem; min-height: 4.5rem; }
+.gm-info p { margin: 0 0 .3rem; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { .gm-route, .gm-pin.on .gm-halo { animation: none; } }
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap navbar">
+  <div class="links">
+    <a href="#story"><span class="en">Our story</span><span class="fr">Notre histoire</span></a>
+    <a href="#day"><span class="en">The day</span><span class="fr">Le jour J</span></a>
+    <a href="#weekend"><span class="en">Weekend</span><span class="fr">Week-end</span></a>
+    <a href="#venue"><span class="en">Venue</span><span class="fr">Lieux</span></a>
+    <a href="#stay"><span class="en">Stay</span><span class="fr">Hébergement</span></a>
+    <a href="#dress"><span class="en">Dress code</span><span class="fr">Tenue</span></a>
+    <a href="#faq">FAQ</a>
+    <a href="#rsvp">RSVP</a>
+  </div>
+  <div class="langs" role="group" aria-label="Langue / Language">
+    <button type="button" data-set-lang="fr" lang="fr">FR</button>
+    <button type="button" data-set-lang="en" lang="en">EN</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Charlotte &amp; Hugues</div>
+    <h1>Chopish<br><em>Wedding</em> 2027</h1>
+    <p class="date"><span class="en">Friday 2 July 2027</span><span class="fr">Vendredi 2 juillet 2027</span> · Golfe du Morbihan</p>
+    <div class="wk-chips">
+      <span class="wk-chip main"><b><span class="en">Fri 2 July</span><span class="fr">Ven. 2 juillet</span></b><span class="en">Wedding</span><span class="fr">Mariage</span></span>
+      <span class="wk-chip"><b><span class="en">Sat 3 July</span><span class="fr">Sam. 3 juillet</span></b>Brunch</span>
+    </div>
+    <div class="countdown" id="countdown" aria-live="polite"></div>
+  </div>
+  <!-- Hidden watercolour filters and shared shapes used by the scene below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wc" x="-10%" y="-20%" width="120%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" seed="4" result="n"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+        <feGaussianBlur in="d" stdDeviation="0.5"></feGaussianBlur>
+      </filter>
+      <filter id="wcLight" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="n"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+      </filter>
+      <filter id="cloud" x="-40%" y="-80%" width="180%" height="260%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="2" result="n"></feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+        <feGaussianBlur in="d" stdDeviation="6"></feGaussianBlur>
+      </filter>
+      <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter>
+      <filter id="soft2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter>
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+        <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.40  0 0 0 0 0.37  0.9 0 0 0 -0.38"></feColorMatrix>
+      </filter>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f8f9fb"></stop><stop offset=".6" stop-color="#edf2f7"></stop><stop offset="1" stop-color="#f4e4dc"></stop>
+      </linearGradient>
+      <linearGradient id="waterG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e4edf5"></stop><stop offset="1" stop-color="#c8d9eb"></stop>
+      </linearGradient>
+      <!-- sinagot: the traditional red-sailed boat of the Gulf of Morbihan -->
+      <g id="sinagot">
+        <path d="M-12 4 L14 4 L11 14 L-9 14 Z" fill="#d9774f" opacity=".25"></path>
+        <path d="M-17 -1 L18 -2 L12 4 L-12 4 Z" fill="#2f3d55"></path>
+        <path d="M3 -2 L4 -46 M-9 -2 L-10 -33" stroke="#2f3d55" stroke-width="1.3" fill="none"></path>
+        <path d="M5 -44 L22 -40 L24 -4 L5 -4 Z" fill="#d65d34"></path>
+        <path d="M-9 -31 L0 -28 L2 -4 L-9 -4 Z" fill="#e2784a"></path>
+      </g>
+      <!-- modern sloop: hull and jib colours come from --hull / --jib on each boat -->
+      <g id="sloop">
+        <path d="M-13 4 L13 4 L10 12 L-9 12 Z" style="fill: var(--hull)" opacity=".22"></path>
+        <path d="M-18 -2 L19 -2 Q16 4 10 4 L-13 4 Q-17 2 -18 -2 Z" style="fill: var(--hull)" stroke="#7d8da1" stroke-width=".5"></path>
+        <path d="M-15 0.5 L17 0.5" style="stroke: var(--trim, transparent)" stroke-width="1.2"></path>
+        <path d="M2 -2 V-54" stroke="#3a4659" stroke-width="1.1"></path>
+        <path d="M3 -52 Q14 -28 22 -5 L3 -5 Z" fill="#fbfaf6" stroke="#b9c4cf" stroke-width=".5"></path>
+        <path d="M1 -48 Q-8 -24 -16 -4 L1 -5 Z" style="fill: var(--jib)" stroke="#b9c4cf" stroke-width=".5"></path>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="scene" id="scene" role="img" aria-label="Une jonque aux voiles ocre parmi les îles du golfe du Morbihan, avec nous deux qui faisons coucou à bord">
+    <!-- sky, pink horizon band, far shore, water base -->
+    <div class="layer" data-depth="0"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <rect width="1200" height="254" fill="url(#skyG)"></rect>
+      <g filter="url(#soft)" opacity=".75">
+        <ellipse cx="300" cy="238" rx="330" ry="10" fill="#f0c6b4"></ellipse>
+        <ellipse cx="820" cy="236" rx="380" ry="12" fill="#f2cdbd"></ellipse>
+        <ellipse cx="1110" cy="241" rx="200" ry="8" fill="#eebba6"></ellipse>
+      </g>
+      <g filter="url(#wc)">
+        <path d="M760 251 Q800 243 860 245 Q930 239 1000 244 Q1080 241 1200 247 L1200 254 L760 254 Z" fill="#aebdd2" opacity=".8"></path>
+        <path d="M0 248 Q60 243 140 246 L230 252 L0 254 Z" fill="#b8c5d7" opacity=".6"></path>
+      </g>
+      <rect y="251" width="1200" height="169" fill="url(#waterG)"></rect>
+    </svg></div>
+
+    <!-- clouds and birds -->
+    <div class="layer" data-depth=".12"><div class="drift-slow"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#cloud)">
+        <ellipse cx="170" cy="62" rx="90" ry="22" fill="#dbe4ee"></ellipse><ellipse cx="235" cy="50" rx="60" ry="20" fill="#e6edf4"></ellipse><ellipse cx="115" cy="72" rx="50" ry="14" fill="#cfdbe8"></ellipse>
+        <ellipse cx="520" cy="36" rx="70" ry="16" fill="#e3eaf2"></ellipse><ellipse cx="470" cy="46" rx="50" ry="12" fill="#d5e0eb"></ellipse>
+        <ellipse cx="860" cy="72" rx="110" ry="24" fill="#d7e1ec"></ellipse><ellipse cx="935" cy="56" rx="70" ry="20" fill="#e4ebf3"></ellipse><ellipse cx="795" cy="82" rx="60" ry="14" fill="#c9d6e5"></ellipse>
+        <ellipse cx="1100" cy="40" rx="80" ry="18" fill="#dfe7f0"></ellipse>
+      </g>
+      <g fill="none" stroke="#6c7f97" stroke-width="1.4" stroke-linecap="round">
+        <g transform="translate(540 92)"><path class="bird" d="M0 0 q5 -4 10 0 q5 -4 10 0"></path></g>
+        <g transform="translate(568 104) scale(.8)"><path class="bird b2" d="M0 0 q5 -4 10 0 q5 -4 10 0"></path></g>
+        <g transform="translate(352 158) scale(.7)"><path class="bird b3" d="M0 0 q5 -4 10 0 q5 -4 10 0"></path></g>
+        <g transform="translate(930 132) scale(.6)"><path class="bird b2" d="M0 0 q5 -4 10 0 q5 -4 10 0"></path></g>
+        <g transform="translate(956 122) scale(.5)"><path class="bird" d="M0 0 q5 -4 10 0 q5 -4 10 0"></path></g>
+      </g>
+    </svg></div></div>
+
+    <!-- distant sinagots -->
+    <div class="layer" data-depth=".3"><div class="bob-slow"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#wc)">
+        <g transform="translate(215 249) scale(.75)">
+          <use href="#sloop" style="--hull:#c63a2f; --jib:#fbfaf6"></use>
+          <text x="10.5" y="-16" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-weight="500" font-size="8.5" fill="#1f2f4d">J1</text>
+        </g>
+        <use href="#sloop" transform="translate(640 244) scale(.6)" style="--hull:#fbfaf6; --jib:#7fa7d6; --trim:#2c4a7a"></use>
+        <use href="#sinagot" transform="translate(760 248) scale(1)"></use>
+        <use href="#sloop" transform="translate(905 252) scale(1.2)" style="--hull:#fbfaf6; --jib:#fbfaf6; --trim:#3d6aa8"></use>
+        <use href="#sinagot" transform="translate(1075 246) scale(.85)"></use>
+      </g>
+    </svg></div></div>
+
+    <!-- the island: parasol pines and the little white house -->
+    <div class="layer" data-depth=".5"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#wc)">
+        <path d="M300 272 Q440 292 592 272 Z" fill="#9fb5cb" opacity=".6"></path>
+        <path d="M296 270 Q312 254 350 252 Q390 244 440 247 Q500 241 545 252 Q578 258 594 270 Z" fill="#94ab92"></path>
+        <path d="M330 257 Q380 248 430 251 Q480 246 530 255" stroke="#b3c6a6" stroke-width="4" fill="none" stroke-linecap="round"></path>
+        <path d="M298 270 Q330 262 365 267 Q400 261 440 267 Q490 262 530 267 Q565 263 594 270 L590 276 L302 276 Z" fill="#53647a"></path>
+        <ellipse cx="458" cy="248" rx="22" ry="8" fill="#6f8d78"></ellipse><ellipse cx="545" cy="252" rx="18" ry="6" fill="#7d9a82"></ellipse><ellipse cx="318" cy="257" rx="14" ry="5" fill="#6f8d78"></ellipse>
+        <rect x="511" y="211" width="4" height="10" fill="#6d8db0"></rect>
+        <rect x="478" y="226" width="44" height="22" fill="#fbfaf6" stroke="#b8c3cc" stroke-width=".6"></rect>
+        <path d="M474 227 L500 211 L526 227 Z" fill="#6d8db0"></path>
+        <rect x="503" y="236" width="6" height="12" fill="#5b7896"></rect>
+        <rect x="485" y="233" width="7" height="6" fill="#8fa8c0"></rect>
+        <g stroke="#4b4f55" stroke-width="2.4" fill="none" stroke-linecap="round">
+          <path d="M340 254 Q338 200 330 128"></path><path d="M372 252 Q378 200 392 146"></path><path d="M405 250 Q408 215 420 174"></path><path d="M440 248 Q442 225 448 200"></path>
+        </g>
+        <g fill="#4a6879">
+          <ellipse cx="330" cy="127" rx="34" ry="10"></ellipse><ellipse cx="311" cy="133" rx="18" ry="8"></ellipse><ellipse cx="351" cy="131" rx="20" ry="8"></ellipse>
+          <ellipse cx="392" cy="145" rx="30" ry="10"></ellipse><ellipse cx="374" cy="151" rx="16" ry="7"></ellipse><ellipse cx="410" cy="150" rx="18" ry="7"></ellipse>
+          <ellipse cx="420" cy="173" rx="24" ry="8"></ellipse><ellipse cx="406" cy="178" rx="12" ry="6"></ellipse><ellipse cx="434" cy="177" rx="14" ry="6"></ellipse>
+          <ellipse cx="448" cy="199" rx="18" ry="7"></ellipse><ellipse cx="438" cy="203" rx="10" ry="5"></ellipse>
+        </g>
+        <g fill="#6b8b99">
+          <ellipse cx="334" cy="122" rx="18" ry="5"></ellipse><ellipse cx="396" cy="140" rx="15" ry="4"></ellipse><ellipse cx="423" cy="169" rx="12" ry="3.5"></ellipse><ellipse cx="450" cy="195" rx="9" ry="3"></ellipse>
+        </g>
+      </g>
+    </svg></div>
+
+    <!-- water brushstrokes behind the junk -->
+    <div class="layer" data-depth=".65"><div class="drift"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#wc)" fill="none" stroke-linecap="round">
+        <path d="M20 262 H230" stroke="#b9cee4" stroke-width="2.5"></path><path d="M640 258 H740" stroke="#c4d6e8" stroke-width="2"></path><path d="M820 264 H1180" stroke="#b2c9e1" stroke-width="2.5"></path>
+        <path d="M60 284 H360" stroke="#9ebbdb" stroke-width="3"></path><path d="M610 280 H900" stroke="#a9c3df" stroke-width="3"></path><path d="M960 287 H1170" stroke="#95b4d7" stroke-width="3"></path>
+        <path d="M0 303 H250" stroke="#8badd4" stroke-width="3.5"></path><path d="M330 299 H560" stroke="#a3bfdd" stroke-width="3"></path><path d="M780 305 H1090" stroke="#86a8d0" stroke-width="3.5"></path>
+        <path d="M150 323 H470" stroke="#7c9fca" stroke-width="4"></path><path d="M900 327 H1200" stroke="#8aaad1" stroke-width="4"></path>
+        <path d="M420 271 H470" stroke="#c6d7e9" stroke-width="2"></path><path d="M1000 273 H1060" stroke="#c6d7e9" stroke-width="2"></path><path d="M540 317 H600" stroke="#9db9da" stroke-width="2.5"></path>
+      </g>
+    </svg></div></div>
+
+    <!-- north cardinal buoy: black over yellow, two cones pointing up -->
+    <div class="layer" data-depth=".72"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g transform="translate(815 298) scale(1.25) translate(-985 -300)">
+        <g filter="url(#soft2)" opacity=".3">
+          <rect x="977" y="302" width="16" height="10" fill="#e8b923"></rect><rect x="979" y="312" width="12" height="9" fill="#1f2328"></rect>
+        </g>
+        <g class="buoy">
+          <g filter="url(#wcLight)">
+            <path d="M975 300 L995 300 L992 284 L978 284 Z" fill="#e8b923"></path>
+            <path d="M978 284 L992 284 L990 268 L980 268 Z" fill="#1f2328"></path>
+            <rect x="984" y="250" width="2" height="18" fill="#1f2328"></rect>
+            <path d="M980 252 L985 244 L990 252 Z M980 243 L985 235 L990 243 Z" fill="#1f2328"></path>
+          </g>
+        </g>
+        <path d="M968 300 Q985 304 1002 300" stroke="#ffffff" stroke-width="2" opacity=".75" fill="none" stroke-linecap="round"></path>
+      </g>
+    </svg></div>
+
+    <!-- the junk: follows the cursor -->
+    <div class="layer" data-depth=".85"><div id="junkMove"><div class="bob"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g transform="translate(600 345) scale(.95) translate(-410 -206)">
+        <g filter="url(#soft2)" opacity=".3">
+          <path d="M318 214 L500 214 L486 232 L332 232 Z" fill="#2c3b55"></path>
+          <path d="M320 232 L372 232 L368 270 L324 270 Z" fill="#d4603a"></path>
+          <path d="M396 232 L448 232 L446 258 L398 258 Z" fill="#d4603a"></path>
+        </g>
+        <g filter="url(#wcLight)">
+          <path d="M300 186 Q310 206 350 210 L470 210 Q500 206 512 182 L498 186 L312 190 Z" fill="#24324a"></path>
+          <path d="M498 186 L518 168 L522 182 Z" fill="#24324a"></path>
+          <path d="M314 196 Q330 203 360 204 L466 204 Q490 200 503 190" stroke="#c9552f" stroke-width="2" fill="none"></path>
+          <g stroke="#24324a" fill="none"><path d="M372 190 V52" stroke-width="3"></path><path d="M448 190 V84" stroke-width="3"></path><path d="M325 190 V118" stroke-width="2.5"></path></g>
+          <path d="M372 54 Q330 62 312 76 L300 176 L374 176 Z" fill="#d4603a"></path>
+          <path d="M448 86 Q414 92 398 104 L392 176 L450 176 Z" fill="#de7246"></path>
+          <path d="M325 120 Q300 126 290 136 L286 176 L327 176 Z" fill="#e5865a"></path>
+          <g stroke="#f7efe6" stroke-width="1.6" opacity=".8">
+            <path d="M309 96 L373 92 M306 116 L373 113 M304 136 L373 134 M302 156 L373 155"></path>
+            <path d="M397 122 L449 120 M395 140 L449 139 M394 158 L449 157"></path>
+            <path d="M289 150 L326 149 M288 164 L326 163"></path>
+          </g>
+          <!-- Gwenn ha Du pennant -->
+          <path d="M372 52 L396 57 L372 62 Z" fill="#1d1d1d"></path>
+        </g>
+        <!-- the two of you at the bow, waving -->
+        <g class="couple" transform="translate(474 187) scale(1.2) translate(-474 -187)">
+          <g class="wave l">
+            <path d="M463.5 171.5 L458 162.5" stroke="#e8c3a8" stroke-width="1.8" stroke-linecap="round"></path>
+            <circle cx="457.8" cy="162.2" r="1.1" fill="#e8c3a8"></circle>
+          </g>
+          <path d="M460.5 187 L471.5 187 L468.5 170 L463.5 170 Z" fill="#fbfaf6" stroke="#c3ccd5" stroke-width=".5"></path>
+          <path d="M463 164 Q459 171 460.5 180" stroke="#ffffff" stroke-width="2" opacity=".75" fill="none" stroke-linecap="round"></path>
+          <circle cx="466" cy="166" r="3.4" fill="#e8c3a8"></circle>
+          <path d="M462.6 165.6 Q462.8 161.6 466 161.7 Q469.3 161.7 469.4 165 Q467 163.3 462.6 165.6 Z" fill="#6b4a35"></path>
+          <path d="M478.6 187 V179 M482.6 187 V179" stroke="#24324a" stroke-width="2.2"></path>
+          <path d="M477 180.5 L484.2 180.5 L484.2 170.5 L477 170.5 Z" fill="#2e4266"></path>
+          <path d="M480.6 170.6 L479.6 174 L480.6 175.2 L481.6 174 Z" fill="#f7efe6"></path>
+          <g class="wave r">
+            <path d="M484 171.5 L489.5 162.5" stroke="#2e4266" stroke-width="1.9" stroke-linecap="round"></path>
+            <circle cx="489.7" cy="162.2" r="1.1" fill="#e8c3a8"></circle>
+          </g>
+          <circle cx="480.6" cy="166" r="3.4" fill="#e8c3a8"></circle>
+          <path d="M477.2 165.2 Q477.5 161.7 480.6 161.7 Q483.8 161.7 484 165 Q480.6 163.4 477.2 165.2 Z" fill="#3b2b22"></path>
+        </g>
+      </g>
+    </svg></div></div></div>
+
+    <!-- water brushstrokes in front -->
+    <div class="layer" data-depth="1"><div class="drift rev"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      <g filter="url(#wc)" fill="none" stroke-linecap="round">
+        <path d="M0 352 H180" stroke="#6f95c3" stroke-width="5"></path><path d="M260 349 H500" stroke="#7fa2cc" stroke-width="4.5"></path><path d="M720 356 H980" stroke="#6890c0" stroke-width="5"></path><path d="M1040 350 H1200" stroke="#7da0ca" stroke-width="4.5"></path>
+        <path d="M200 366 H260" stroke="#a6c1df" stroke-width="3"></path><path d="M880 368 H940" stroke="#a6c1df" stroke-width="3"></path>
+        <path d="M60 377 H420" stroke="#5b84b8" stroke-width="6"></path><path d="M520 381 H840" stroke="#6a91c2" stroke-width="6"></path><path d="M900 385 H1180" stroke="#587fb3" stroke-width="6"></path>
+        <path d="M0 404 H300" stroke="#4f79ae" stroke-width="7"></path><path d="M380 408 H760" stroke="#6189bd" stroke-width="7"></path><path d="M820 402 H1200" stroke="#5880b4" stroke-width="7"></path>
+      </g>
+    </svg></div></div>
+
+    <svg class="paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
+  </div>
+  <section class="wx" id="wx" aria-live="polite">
+    <div class="wrap">
+      <div class="wx-head">
+        <h3><span class="en">Weather on 2 July</span><span class="fr">La météo du 2 juillet</span></h3>
+        <span class="wx-chip" id="wxChip"></span>
+      </div>
+      <div class="wx-body" id="wxBody"><p class="soon"><span class="en">Loading the weather…</span><span class="fr">Chargement de la météo…</span></p></div>
+    </div>
+  </section>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+
+<!--
+  HOW TO EDIT: every text exists twice, side by side.
+  <span class="en">English</span><span class="fr">Français</span>
+  Change both when you edit something.
+-->
+
+<main>
+<section id="story"><div class="wrap">
+  <div class="eyebrow"><span class="en">How it began</span><span class="fr">Comment tout a commencé</span></div>
+  <h2><span class="en">Our story</span><span class="fr">Notre histoire</span></h2>
+  <p class="en">After eight years together, between England and France, we have decided to say a big YES! Side by side we have been through university, our first jobs, our first runs and our first races. Now there is only one thing left: to take the start of the most beautiful race of all, our life together. You have all been part of our story, and we would love you to be the witnesses of this magical day.</p>
+  <p class="fr">Après huit années d'histoire commune, entre l'Angleterre et la France, nous avons décidé de nous dire un grand OUI ! Côte à côte, nous avons traversé l'université, nos premiers boulots, nos premiers footings et nos premières courses. Il ne nous reste plus qu'à prendre le départ de la plus belle des courses : notre vie à deux. Vous avez tous fait partie de cette histoire, et nous aimerions que vous soyez les témoins de ce jour magique.</p>
+  <p class="en">We can't wait to celebrate with the people who matter most to us, on the Rhuys peninsula, between the Gulf of Morbihan and the ocean.</p>
+  <p class="fr">Nous avons hâte de le célébrer avec celles et ceux qui comptent le plus pour nous, sur la presqu'île de Rhuys, entre le golfe du Morbihan et l'océan.</p>
+</div></section>
+
+<section id="day"><div class="wrap">
+  <div class="eyebrow"><span class="en">Order of the day</span><span class="fr">Déroulé de la journée</span></div>
+  <h2><span class="en">The big day</span><span class="fr">Le jour J</span></h2>
+  <div class="timeline">
+    <div class="event"><time>15:00</time><div>
+      <h4><span class="en">Church ceremony</span><span class="fr">Cérémonie religieuse</span></h4>
+      <p class="en">Abbatiale de Saint-Gildas-de-Rhuys. Please arrive 20 minutes early.</p>
+      <p class="fr">Abbatiale de Saint-Gildas-de-Rhuys. Merci d'arriver 20 minutes en avance.</p>
+    </div></div>
+    <div class="event"><time>17:30</time><div>
+      <h4><span class="en">Drinks at the Domaine de Randrecard</span><span class="fr">Vin d'honneur au Domaine de Randrecard</span></h4>
+      <p class="en">Drinks and canapés while the photos are taken.</p>
+      <p class="fr">Apéritif et amuse-bouches pendant les photos.</p>
+    </div></div>
+    <div class="event feature"><time>20:30</time><div>
+      <h4><span class="en">Dinner at the Domaine de Randrecard</span><span class="fr">Dîner au Domaine de Randrecard</span></h4>
+      <p class="en">A candlelit banquet, with a few speeches between courses.</p>
+      <p class="fr">Un banquet aux chandelles, avec quelques discours entre les plats.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="weekend"><div class="wrap">
+  <div class="eyebrow"><span class="en">Friday to Sunday</span><span class="fr">Du vendredi au dimanche</span></div>
+  <h2><span class="en">The weekend</span><span class="fr">Le week-end</span></h2>
+  <p class="en">We're getting married on a <strong>Friday</strong>, and the party carries on with a <strong>brunch on Saturday</strong>. If you can, stay for the weekend!</p>
+  <p class="fr">Nous nous marions un <strong>vendredi</strong>, et la fête continue avec un <strong>brunch le samedi</strong>. Si vous le pouvez, restez le week-end !</p>
+  <div class="days">
+    <article class="day main">
+      <div class="day-date"><span class="en">Friday</span><span class="fr">Vendredi</span> <b>2</b> <span class="en">July</span><span class="fr">juillet</span></div>
+      <h3><span class="en">The wedding</span><span class="fr">Le mariage</span></h3>
+      <p class="en">Ceremony at 15:00 at the Abbatiale de Saint-Gildas-de-Rhuys, then drinks and dinner at the Domaine de Randrecard.</p>
+      <p class="fr">Cérémonie à 15:00 à l'abbatiale de Saint-Gildas-de-Rhuys, puis vin d'honneur et dîner au Domaine de Randrecard.</p>
+    </article>
+    <article class="day main">
+      <div class="day-date"><span class="en">Saturday</span><span class="fr">Samedi</span> <b>3</b> <span class="en">July</span><span class="fr">juillet</span></div>
+      <h3>Brunch</h3>
+      <p class="en">We'll meet again the next day for a brunch all together. <span class="soon">Place and time coming soon!</span></p>
+      <p class="fr">On se retrouve le lendemain pour un brunch tous ensemble. <span class="soon">Lieu et horaire à venir !</span></p>
+    </article>
+    <article class="day sunday">
+      <div class="day-date"><span class="en">Sunday</span><span class="fr">Dimanche</span> <b>4</b> <span class="en">July</span><span class="fr">juillet</span></div>
+      <h3><span class="en">Enjoy the Gulf</span><span class="fr">Profiter du golfe</span></h3>
+      <p class="en">Staying one more day? A few ideas around Vannes:</p>
+      <p class="fr">Vous restez un jour de plus ? Quelques idées autour de Vannes :</p>
+      <ul class="en">
+        <li><strong>Old Vannes</strong>: the ramparts and their gardens, the half-timbered houses, down to the harbour.</li>
+        <li><strong>Île-aux-Moines</strong>: a few minutes by boat from Port-Blanc in Baden, then explore on foot or by bike.</li>
+        <li><strong>Château de Suscinio</strong> in Sarzeau: the former residence of the Dukes of Brittany, right next to Saint-Gildas.</li>
+        <li><strong>The coastal path</strong> of the Rhuys peninsula, out to Port-Navalo at the mouth of the Gulf.</li>
+        <li><strong>A boat trip</strong> around the Gulf and its islands, from Vannes or Port-Navalo.</li>
+      </ul>
+      <ul class="fr">
+        <li><strong>Le vieux Vannes</strong> : les remparts et leurs jardins, les maisons à pans de bois, jusqu'au port.</li>
+        <li><strong>L'Île-aux-Moines</strong> : quelques minutes de bateau depuis Port-Blanc, à Baden, puis la balade à pied ou à vélo.</li>
+        <li><strong>Le château de Suscinio</strong>, à Sarzeau : l'ancienne résidence des ducs de Bretagne, tout près de Saint-Gildas.</li>
+        <li><strong>Le sentier côtier</strong> de la presqu'île de Rhuys, jusqu'à Port-Navalo, face à l'entrée du golfe.</li>
+        <li><strong>Une sortie en bateau</strong> dans le golfe et ses îles, au départ de Vannes ou de Port-Navalo.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="venue"><div class="wrap">
+  <div class="eyebrow"><span class="en">Where</span><span class="fr">Où</span></div>
+  <h2><span class="en">Venue &amp; getting there</span><span class="fr">Lieux &amp; accès</span></h2>
+  <div class="grid">
+    <div>
+      <h3><span class="en">The ceremony</span><span class="fr">La cérémonie</span></h3>
+      <p><strong>Abbatiale de Saint-Gildas-de-Rhuys</strong><br>Place Monseigneur Ropert<br>56730 Saint-Gildas-de-Rhuys</p>
+      <p class="en">An abbey church whose history goes back to Saint Gildas in the 6th century, a few hundred metres from the ocean.</p>
+      <p class="fr">Une abbatiale dont l'histoire remonte à saint Gildas, au VIᵉ siècle, à quelques centaines de mètres de l'océan.</p>
+    </div>
+    <div>
+      <h3><span class="en">The reception</span><span class="fr">La réception</span></h3>
+      <p><strong>Domaine du Manoir de Randrecard</strong><br>Randrecard<br>56250 Treffléan</p>
+      <p class="en">Drinks, then dinner in the old chapel, about 20 minutes from the church.</p>
+      <p class="fr">Vin d'honneur puis dîner dans l'ancienne chapelle, à environ 20 minutes de l'église.</p>
+    </div>
+    <div>
+      <h3><span class="en">Getting there</span><span class="fr">Venir</span></h3>
+      <p class="en">The nearest station is <strong>Vannes</strong>, about 2h30 from Paris-Montparnasse by TGV. From there, Saint-Gildas-de-Rhuys is around 40 minutes by car, or by bus on <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">line 24</a>.</p>
+      <p class="fr">La gare la plus proche est <strong>Vannes</strong>, à environ 2h30 de Paris-Montparnasse en TGV. Comptez ensuite une quarantaine de minutes en voiture jusqu'à Saint-Gildas-de-Rhuys, ou prenez le bus <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">ligne 24</a>.</p>
+    </div>
+  </div>
+  <div class="map-wrap">
+    <div class="map-legend" role="group" aria-label="Lieux / Places">
+      <button type="button" class="map-btn" data-place="church"><i class="dot church"></i><span class="en">Church</span><span class="fr">Église</span></button>
+      <button type="button" class="map-btn" data-place="domaine"><i class="dot domaine"></i>Domaine</button>
+      <button type="button" class="map-btn" data-place="station"><i class="dot station"></i><span class="en">Vannes station</span><span class="fr">Gare de Vannes</span></button>
+    </div>
+    <div class="gmap-scroll" id="map">
+<svg class="gmap" viewBox="0 0 920 727" role="img" aria-labelledby="gmapTitle">
+<title id="gmapTitle">Schéma du golfe du Morbihan : l'église de Saint-Gildas-de-Rhuys, le Domaine de Randrecard et la gare de Vannes</title>
+<rect width="920" height="727" fill="#eef1ea"/>
+<g filter="url(#wc)"><rect x="-10" y="-10" width="940" height="747" fill="#cdd8c3"/>
+</g>
+<path d="M0.0,726.7 C-153.3,664.9 -10.0,412.8 0.0,355.9 C10.0,299.0 41.7,373.2 60.0,385.6 C78.3,398.0 95.0,415.8 110.0,430.1 C125.0,444.4 139.0,461.2 150.0,471.6 C161.0,482.0 167.0,487.0 176.0,492.4 C185.0,497.8 194.0,497.3 204.0,504.2 C214.0,511.1 222.7,522.5 236.0,533.9 C249.3,545.3 269.3,558.6 284.0,572.4 C298.7,586.2 312.0,604.0 324.0,616.9 C336.0,629.8 343.3,643.7 356.0,649.6 C368.7,655.5 382.7,653.5 400.0,652.5 C417.3,651.5 440.0,647.6 460.0,643.6 C480.0,639.6 499.0,633.7 520.0,628.8 C541.0,623.9 562.7,612.0 586.0,614.0 C609.3,616.0 634.3,638.2 660.0,640.7 C685.7,643.2 713.3,635.2 740.0,628.8 C766.7,622.4 790.0,610.5 820.0,602.1 C850.0,593.7 903.3,557.6 920.0,578.4 C936.7,599.2 1073.3,702.0 920.0,726.7 C766.7,751.4 153.3,788.5 0.0,726.7 Z" fill="#a9c4e0" filter="url(#wc)"/>
+<path d="M172.0,483.5 C166.7,474.1 164.7,454.8 172.0,441.9 C179.3,429.0 203.7,416.7 216.0,406.3 C228.3,395.9 246.0,392.5 246.0,379.6 C246.0,366.8 217.0,345.5 216.0,329.2 C215.0,312.9 223.3,291.7 240.0,281.8 C256.7,271.9 292.7,272.9 316.0,269.9 C339.3,266.9 357.7,269.9 380.0,264.0 C402.3,258.1 428.3,245.2 450.0,234.3 C471.7,223.4 501.0,196.7 510.0,198.7 C519.0,200.7 503.0,228.4 504.0,246.2 C505.0,264.0 507.3,292.6 516.0,305.5 C524.7,318.4 542.7,324.3 556.0,323.3 C569.3,322.3 581.3,308.5 596.0,299.6 C610.7,290.7 628.7,269.9 644.0,269.9 C659.3,269.9 685.3,285.8 688.0,299.6 C690.7,313.5 669.0,338.2 660.0,353.0 C651.0,367.8 643.3,377.6 634.0,388.5 C624.7,399.4 619.0,409.3 604.0,418.2 C589.0,427.1 568.0,435.5 544.0,441.9 C520.0,448.3 487.3,453.3 460.0,456.8 C432.7,460.3 406.0,460.2 380.0,462.7 C354.0,465.2 326.7,468.1 304.0,471.6 C281.3,475.1 260.7,479.1 244.0,483.5 C227.3,487.9 216.0,498.3 204.0,498.3 C192.0,498.3 177.3,492.9 172.0,483.5 Z" fill="#c4d7ea" stroke="#53647a" stroke-width="1.2" stroke-opacity=".55" filter="url(#wc)"/>
+<path d="M0.0,726.7 C-153.3,664.9 -10.0,412.8 0.0,355.9 C10.0,299.0 41.7,373.2 60.0,385.6 C78.3,398.0 95.0,415.8 110.0,430.1 C125.0,444.4 139.0,461.2 150.0,471.6 C161.0,482.0 167.0,487.0 176.0,492.4 C185.0,497.8 194.0,497.3 204.0,504.2 C214.0,511.1 222.7,522.5 236.0,533.9 C249.3,545.3 269.3,558.6 284.0,572.4 C298.7,586.2 312.0,604.0 324.0,616.9 C336.0,629.8 343.3,643.7 356.0,649.6 C368.7,655.5 382.7,653.5 400.0,652.5 C417.3,651.5 440.0,647.6 460.0,643.6 C480.0,639.6 499.0,633.7 520.0,628.8 C541.0,623.9 562.7,612.0 586.0,614.0 C609.3,616.0 634.3,638.2 660.0,640.7 C685.7,643.2 713.3,635.2 740.0,628.8 C766.7,622.4 790.0,610.5 820.0,602.1 C850.0,593.7 903.3,557.6 920.0,578.4 C936.7,599.2 1073.3,702.0 920.0,726.7 C766.7,751.4 153.3,788.5 0.0,726.7 Z" fill="none" stroke="#53647a" stroke-width="1.2" stroke-opacity=".55" filter="url(#wc)"/>
+<path d="M328.0,323.3 C333.0,320.3 341.3,335.2 348.0,341.1 C354.7,347.0 366.0,353.0 368.0,358.9 C370.0,364.8 363.7,369.8 360.0,376.7 C356.3,383.6 351.7,398.4 346.0,400.4 C340.3,402.4 330.7,395.4 326.0,388.5 C321.3,381.6 317.7,369.8 318.0,358.9 C318.3,348.0 323.0,326.3 328.0,323.3 Z" fill="#b9c9ab" stroke="#53647a" stroke-width="1" stroke-opacity=".5" filter="url(#wc)"/>
+<path d="M428.0,350.0 C434.7,350.0 448.7,358.4 452.0,364.8 C455.3,371.2 453.0,385.0 448.0,388.5 C443.0,392.0 428.0,389.6 422.0,385.6 C416.0,381.7 411.0,370.7 412.0,364.8 C413.0,358.9 421.3,350.0 428.0,350.0 Z" fill="#b9c9ab" stroke="#53647a" stroke-width="1" stroke-opacity=".5" filter="url(#wc)"/>
+<circle cx="290.0" cy="418.2" r="4" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<circle cx="390.0" cy="409.3" r="3.5" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<circle cx="460.0" cy="332.2" r="3" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<circle cx="420.0" cy="305.5" r="3" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<circle cx="310.0" cy="439.0" r="2.5" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<circle cx="290.0" cy="341.1" r="2.5" fill="#b9c9ab" stroke="#53647a" stroke-width=".8" stroke-opacity=".5"/>
+<text x="294.0" y="382.6" class="gm-town it" font-size="11.5" text-anchor="middle">Île-aux-Moines</text>
+<text x="434.0" y="406.3" class="gm-town it" font-size="11.5" text-anchor="middle">Île d'Arz</text>
+<g fill="none" stroke="#7fa2cc" stroke-width="2.6" stroke-linecap="round" opacity=".7" filter="url(#wc)"><path d="M60.0 697.0 h120"/><path d="M560.0 676.2 h140"/><path d="M320.0 702.9 h110"/><path d="M60.0 548.7 h70"/><path d="M720.0 637.7 h90"/><path d="M680.0 714.8 h120"/><path d="M380.0 415.2 h40" stroke-width="1.6"/><path d="M490.0 347.0 h30" stroke-width="1.6"/><path d="M520.0 400.4 h26" stroke-width="1.6"/><path d="M240.0 439.0 h26" stroke-width="1.6"/></g>
+<text x="270.0" y="364.8" class="gm-water" font-size="22"><tspan class="fr">Golfe du Morbihan</tspan><tspan class="en">Gulf of Morbihan</tspan></text>
+<text x="140.0" y="673.3" class="gm-water" font-size="18"><tspan class="fr">Océan Atlantique</tspan><tspan class="en">Atlantic Ocean</tspan></text>
+<path class="gm-route-bg" d="M366.6,635.3 C375.5,631.8 402.8,624.5 420.0,614.0 C437.2,603.5 456.0,582.3 470.0,572.4 C484.0,562.5 490.7,566.0 504.0,554.6 C517.3,543.2 534.0,521.0 550.0,504.2 C566.0,487.4 583.3,474.6 600.0,453.8 C616.7,433.0 634.0,401.9 650.0,379.6 C666.0,357.4 683.3,340.6 696.0,320.3 C708.7,300.0 716.3,279.2 726.0,258.0 C735.7,236.8 745.7,215.2 754.0,192.8 C762.3,170.4 772.3,135.2 776.0,123.7"/>
+<path class="gm-route" d="M366.6,635.3 C375.5,631.8 402.8,624.5 420.0,614.0 C437.2,603.5 456.0,582.3 470.0,572.4 C484.0,562.5 490.7,566.0 504.0,554.6 C517.3,543.2 534.0,521.0 550.0,504.2 C566.0,487.4 583.3,474.6 600.0,453.8 C616.7,433.0 634.0,401.9 650.0,379.6 C666.0,357.4 683.3,340.6 696.0,320.3 C708.7,300.0 716.3,279.2 726.0,258.0 C735.7,236.8 745.7,215.2 754.0,192.8 C762.3,170.4 772.3,135.2 776.0,123.7"/>
+<text class="gm-route-label" x="642.0" y="471.8"><tspan class="fr">par la route</tspan><tspan class="en">by road</tspan></text>
+<text x="506.0" y="176.0" text-anchor="end" class="gm-town" font-size="19">Vannes</text>
+<circle cx="504.0" cy="554.6" r="2.6" fill="#53647a"/>
+<text x="514.0" y="558.6" text-anchor="start" class="gm-town" font-size="14">Sarzeau</text>
+<circle cx="204.0" cy="495.3" r="2.6" fill="#53647a"/>
+<text x="194.0" y="509.3" text-anchor="end" class="gm-town" font-size="13">Port-Navalo</text>
+<circle cx="726.0" cy="258.0" r="2.6" fill="#53647a"/>
+<text x="736.0" y="262.0" text-anchor="start" class="gm-town" font-size="13">Theix-Noyalo</text>
+<circle cx="812.0" cy="100.8" r="2.6" fill="#53647a"/>
+<text x="820.0" y="92.8" text-anchor="start" class="gm-town" font-size="13">Treffléan</text>
+<circle cx="146.0" cy="424.1" r="2.6" fill="#53647a"/>
+<text x="138.0" y="418.1" text-anchor="end" class="gm-town" font-size="13">Locmariaquer</text>
+<circle cx="196.0" cy="287.7" r="2.6" fill="#53647a"/>
+<text x="188.0" y="287.7" text-anchor="end" class="gm-town" font-size="13">Baden</text>
+<g class="gm-castle" transform="translate(586.0 599.1)"><path d="M-6 4 V-4 h3 v2 h2 v-2 h2 v2 h2 v-2 h3 V4 Z" fill="#6d7d8e"/></g>
+<text x="595.0" y="593.1" text-anchor="start" class="gm-town it" font-size="12">Suscinio</text>
+<g class="gm-pin church" data-place="church" tabindex="0" role="button" transform="translate(366.6 635.3)"><circle class="gm-halo" r="16"/><circle class="gm-dot" r="9"/><text x="16" y="5" text-anchor="start" class="gm-label"><tspan class="fr">Église</tspan><tspan class="en">Church</tspan></text></g>
+<g class="gm-pin domaine" data-place="domaine" tabindex="0" role="button" transform="translate(776.0 123.7)"><circle class="gm-halo" r="16"/><circle class="gm-dot" r="9"/><text x="-16" y="-14" text-anchor="end" class="gm-label">Domaine de Randrecard</text></g>
+<g class="gm-pin station" data-place="station" tabindex="0" role="button" transform="translate(536.0 147.4)"><circle class="gm-halo" r="16"/><circle class="gm-dot" r="7"/><text x="14" y="-10" text-anchor="start" class="gm-label"><tspan class="fr">Gare de Vannes</tspan><tspan class="en">Vannes station</tspan></text></g>
+<g class="gm-north" transform="translate(876 46)"><path d="M0 -20 L7 6 L0 1 L-7 6 Z" fill="#13233a"/><text y="24" text-anchor="middle" font-size="13">N</text></g>
+<g class="gm-scale" transform="translate(746.8 697)"><path d="M0 0 H133.2" stroke="#13233a" stroke-width="2"/><path d="M0 -5 V5 M133.2 -5 V5" stroke="#13233a" stroke-width="2"/><text x="66.6" y="-9" text-anchor="middle" font-size="12">5 km</text></g>
+<rect width="920" height="727" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".5" pointer-events="none"/>
+</svg>
+    </div>
+    <div class="gm-infos">
+      <div class="gm-info" data-info="church">
+        <p><strong>Abbatiale de Saint-Gildas-de-Rhuys</strong> · <span class="en">ceremony at 15:00</span><span class="fr">cérémonie à 15:00</span></p>
+        <p class="en">On the ocean side of the Rhuys peninsula. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Directions ↗</a></p>
+        <p class="fr">Côté océan, sur la presqu'île de Rhuys. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Itinéraire ↗</a></p>
+      </div>
+      <div class="gm-info" data-info="domaine" hidden>
+        <p><strong>Domaine du Manoir de Randrecard</strong> · <span class="en">drinks 17:30, dinner 20:30</span><span class="fr">vin d'honneur 17:30, dîner 20:30</span></p>
+        <p class="en">In Treffléan, east of Vannes. From the church, the road goes around the Gulf via Sarzeau and Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.5008,-2.8367&amp;destination=47.6733,-2.632" target="_blank" rel="noopener">Directions from the church ↗</a></p>
+        <p class="fr">À Treffléan, à l'est de Vannes. Depuis l'église, la route contourne le golfe par Sarzeau et Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.5008,-2.8367&amp;destination=47.6733,-2.632" target="_blank" rel="noopener">Itinéraire depuis l'église ↗</a></p>
+      </div>
+      <div class="gm-info" data-info="station" hidden>
+        <p><strong><span class="en">Vannes station</span><span class="fr">Gare de Vannes</span></strong> · TGV Paris-Montparnasse</p>
+        <p class="en">About 40 minutes by car to the church, or by bus on line 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.6653,-2.752&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Directions to the church ↗</a></p>
+        <p class="fr">Environ 40 minutes en voiture jusqu'à l'église, ou le bus ligne 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.6653,-2.752&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Itinéraire vers l'église ↗</a></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="stay"><div class="wrap">
+  <div class="eyebrow"><span class="en">Where to sleep</span><span class="fr">Où dormir</span></div>
+  <h2><span class="en">Accommodation</span><span class="fr">Hébergement</span></h2>
+  <div class="grid">
+    <div class="panel">
+      <h3><span class="en">On site</span><span class="fr">Sur place</span></h3>
+      <p class="en">Beds at the venue will be allocated individually. We'll let you know directly.</p>
+      <p class="fr">Les couchages sur place seront attribués individuellement. Nous vous tiendrons informés directement.</p>
+    </div>
+    <div class="panel">
+      <h3><span class="en">Nearby</span><span class="fr">À proximité</span></h3>
+      <p class="en">There are plenty of hotels, B&amp;Bs and gîtes close to the venue. <span class="soon">We'll post a list here soon!</span></p>
+      <p class="fr">Hôtels, chambres d'hôtes et gîtes ne manquent pas autour du lieu de réception. <span class="soon">Nous publierons une liste ici très bientôt !</span></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="dress"><div class="wrap">
+  <div class="eyebrow"><span class="en">What to wear</span><span class="fr">Que porter</span></div>
+  <h2><span class="en">Dress code</span><span class="fr">Tenue</span></h2>
+  <p class="en">Please choose an outfit suited to a church ceremony. To let Charlotte's bridesmaids shine, we kindly ask the ladies to avoid burgundy as far as possible. Gentlemen, be at your most dapper for this unforgettable day!</p>
+  <p class="fr">Merci de prévoir une tenue adaptée à la cérémonie religieuse. Pour mettre à l'honneur les demoiselles d'honneur de Charlotte, nous vous demandons, Mesdames, d'éviter autant que possible le rouge bordeaux. Messieurs, soyez plus chics que jamais pour ce jour inoubliable !</p>
+  <p class="en">Breton evenings by the sea turn cool quickly, so bring a jacket or shawl for after dark.</p>
+  <p class="fr">Les soirées bretonnes au bord de la mer fraîchissent vite : prévoyez une veste ou un châle pour la nuit.</p>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+  <div class="eyebrow"><span class="en">Good to know</span><span class="fr">Bon à savoir</span></div>
+  <h2>Questions</h2>
+  <details><summary><span class="en">Are children welcome?</span><span class="fr">Les enfants sont-ils les bienvenus ?</span></summary>
+    <p class="en">Your invitation already says whether your children are invited.</p>
+    <p class="fr">Les faire-part tiennent déjà compte de l'invitation des enfants.</p></details>
+  <details><summary><span class="en">Can I bring a plus-one?</span><span class="fr">Puis-je venir accompagné(e) ?</span></summary>
+    <p class="en">Go on, try! Just so you know, for surprise guests the drinks have moved from the Manoir to the village hall in Sarzeau. We'll be expecting you there in numbers! More seriously: your invitation lists everyone who is invited. If in doubt, just ask us.</p>
+    <p class="fr">Essayez donc ! Sachez simplement que, pour les invités surprises, le vin d'honneur a déménagé du Manoir à la salle des fêtes de Sarzeau. On vous y attend nombreux ! Plus sérieusement : votre faire-part indique toutes les personnes invitées. En cas de doute, écrivez-nous.</p></details>
+  <details><summary><span class="en">Do you have a wedding list?</span><span class="fr">Avez-vous une liste de mariage ?</span></summary>
+    <p class="en soon">The link to our wedding list / honeymoon fund will be posted here soon!</p>
+    <p class="fr soon">Le lien vers notre liste de mariage / cagnotte sera bientôt disponible ici !</p></details>
+  <details><summary><span class="en">I have dietary requirements</span><span class="fr">J'ai un régime alimentaire particulier</span></summary>
+    <p class="en">Let us know when you RSVP and we'll pass it on to the caterer.</p>
+    <p class="fr">Indiquez-le-nous dans votre réponse, nous le transmettrons au traiteur.</p></details>
+  <details><summary><span class="en">Will there be transport back to the hotels?</span><span class="fr">Y aura-t-il un transport pour rentrer aux hôtels ?</span></summary>
+    <p class="en soon">Details coming soon!</p>
+    <p class="fr soon">Informations à venir !</p></details>
+  <div class="eyebrow faq-fun"><span class="en">Just for fun</span><span class="fr">Pour sourire</span></div>
+  <details><summary><span class="en">Will the bride and groom really arrive by junk?</span><span class="fr">Les mariés arriveront-ils vraiment en jonque ?</span></summary>
+    <p class="en">Of course. It left the China Sea three years ago and should drop anchor in Saint-Gildas just in time.</p>
+    <p class="fr">Bien sûr. Elle a quitté la mer de Chine il y a trois ans et devrait jeter l'ancre à Saint-Gildas juste à temps.</p></details>
+  <details><summary><span class="en">Will the weather be nice?</span><span class="fr">Fera-t-il beau ?</span></summary>
+    <p class="en">In Brittany, the weather is nice several times a day.</p>
+    <p class="fr">En Bretagne, il fait beau plusieurs fois par jour.</p></details>
+  <details><summary><span class="en">Is a yellow oilskin allowed under the dress code?</span><span class="fr">Le ciré jaune est-il autorisé ?</span></summary>
+    <p class="en">Yes, as long as it matches the cardinal buoy.</p>
+    <p class="fr">Oui, à condition d'être assorti à la bouée cardinale.</p></details>
+  <details><summary><span class="en">Do we have to run to earn the brunch?</span><span class="fr">Faut-il courir pour mériter le brunch ?</span></summary>
+    <p class="en">A 10 km run is planned for Saturday at 7am, starting from the Manoir.</p>
+    <p class="fr">Un footing de 10 km est prévu le samedi à 7 h, départ du Manoir.</p></details>
+</div></section>
+
+<section id="rsvp" class="rsvp"><div class="wrap">
+  <div class="eyebrow"><span class="en">Kindly reply by 28 February 2027</span><span class="fr">Merci de répondre avant le 28 février 2027</span></div>
+  <h2>RSVP</h2>
+  <p class="en">Tell us who's coming and about any dietary requirements.</p>
+  <p class="fr">Dites-nous qui vient et indiquez-nous vos éventuelles contraintes alimentaires.</p>
+  <div class="contact"><code id="email">ch.chopish@gmail.com</code><button id="copy" type="button"><span class="en">Copy email</span><span class="fr">Copier l'email</span></button></div>
+</div></section>
+</main>
+
+<div class="stripes" aria-hidden="true"></div>
+<footer>Charlotte &amp; Hugues · <span class="en">2 July 2027</span><span class="fr">2 juillet 2027</span> · Golfe du Morbihan</footer>
+
+<script>
+// Wedding day (midnight, Paris time): the countdown shows the number of days left
+const WEDDING_DATE = "2027-07-02T00:00:00+02:00";
+const T = {
+  en: { days: 'days to go', today: "It's today", copied: 'Copied', scene: 'A Chinese junk with ochre sails among the islands of the Gulf of Morbihan, with the two of us waving on deck' },
+  fr: { days: 'jours restants', today: "C'est aujourd'hui", copied: 'Copié', scene: 'Une jonque aux voiles ocre parmi les îles du golfe du Morbihan, avec nous deux qui faisons coucou à bord' }
+};
+const root = document.documentElement;
+const lang = () => root.dataset.lang === 'en' ? 'en' : 'fr';
+
+const cd = document.getElementById('countdown');
+function tick() {
+  const ms = new Date(WEDDING_DATE) - Date.now();
+  if (ms <= 0) { cd.innerHTML = `<div><b>${T[lang()].today}</b></div>`; return; }
+  const d = Math.ceil(ms / 864e5);
+  cd.innerHTML = `<div><b>${d}</b><small>${T[lang()].days}</small></div>`;
+}
+
+function setLang(l) {
+  root.dataset.lang = l;
+  root.lang = l;
+  document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === l));
+  document.getElementById('scene').setAttribute('aria-label', T[l].scene);
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  tick();
+  document.dispatchEvent(new Event('langchange'));
+}
+document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+setLang(lang());
+setInterval(tick, 60000);
+
+const btn = document.getElementById('copy');
+btn.addEventListener('click', () => {
+  const t = document.getElementById('email').textContent;
+  const label = btn.innerHTML;
+  const done = () => { btn.textContent = T[lang()].copied; setTimeout(() => btn.innerHTML = label, 1800); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(sel); else sel();
+  function sel() { const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+});
+
+// Scene: layers shift in depth with the cursor, the junk sails towards it (or drifts on its own when idle)
+(function () {
+  const scene = document.getElementById('scene');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const layers = [...scene.querySelectorAll('.layer')].map(el => ({ el, d: +el.dataset.depth }));
+  const junk = document.getElementById('junkMove');
+  let px = 0, py = 0, cx = 0, cy = 0, jx = 0, jt = 0, dir = 1, dirC = 1, lastMove = -1e9, raf = null, visible = true;
+  function aim(x, y) {
+    const r = scene.getBoundingClientRect();
+    px = x / innerWidth - .5; py = y / innerHeight - .5;
+    const lim = r.width * .38;
+    jt = Math.max(-lim, Math.min(lim, x - (r.left + r.width / 2)));
+    lastMove = performance.now();
+  }
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e.clientX, e.clientY); }, { passive: true });
+  scene.addEventListener('pointerdown', e => aim(e.clientX, e.clientY));
+  scene.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') aim(e.clientX, e.clientY); }, { passive: true });
+  function frame(t) {
+    if (!visible) { raf = null; return; }
+    if (t - lastMove > 5000) {            // idle: gentle drift back and forth
+      jt = Math.sin(t / 7000) * scene.clientWidth * .28;
+      px *= .98; py *= .98;
+    }
+    cx += (px - cx) * .06; cy += (py - cy) * .06;
+    const v = jt - jx; jx += v * .025;
+    if (Math.abs(v) > 6) dir = v > 0 ? 1 : -1;
+    dirC += (dir - dirC) * .05;
+    const heel = Math.max(-5, Math.min(5, v * .02));
+    for (const L of layers) L.el.style.transform = `translate3d(${(-cx * L.d * 40).toFixed(2)}px,${(-cy * L.d * 12).toFixed(2)}px,0)`;
+    junk.style.transform = `translate3d(${jx.toFixed(2)}px,0,0) scaleX(${dirC.toFixed(3)}) rotate(${heel.toFixed(2)}deg)`;
+    raf = requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible && !raf) raf = requestAnimationFrame(frame);
+  }).observe(scene);
+})();
+
+
+// ---------- Weather: past years on 2 July until mid-June 2027, then the live forecast ----------
+(function () {
+  const LAT = 47.5008, LON = -2.8367;               // Saint-Gildas-de-Rhuys
+  const body = document.getElementById('wxBody'), chip = document.getElementById('wxChip');
+  if (!body) return;
+  const W = {
+    fr: { past: 'Les années passées', live: 'Prévisions en direct', fb: 'En moyenne',
+      months: ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+      soon: d => `Les vraies prévisions s'afficheront ici à partir du ${d}.`,
+      yearLine: y => `Le 2 juillet ${y.year} : ${r(y.tmax)}° l'après-midi, ${r(y.tmin)}° la nuit, ${y.rain < 0.2 ? 'pas de pluie' : fmt(y.rain) + ' mm de pluie'}, ${r(y.sun)} h de soleil, vent jusqu'à ${r(y.wind)} km/h.`,
+      sum: (n, dry, avg) => `Sur les ${n} dernières années, il n'a pas plu ${dry} fois sur ${n}, avec ${avg}° en moyenne l'après-midi.`,
+      hourLine: h => `À ${h.h}:00 : ${r(h.t)}°, ${r(h.pp)} % de risque de pluie, vent ${r(h.wind)} km/h.`,
+      sat: d => `Samedi 3 juillet (brunch) : de ${r(d.tmin)}° à ${r(d.tmax)}°, ${r(d.pp)} % de risque de pluie.`,
+      ev: { 15: 'Cérémonie', 17: "Vin d'honneur", 20: 'Dîner' },
+      fallback: "Début juillet sur la presqu'île de Rhuys, comptez en moyenne autour de 23° l'après-midi et 14° la nuit.",
+      after: 'Le grand jour est passé : merci à tous !' },
+    en: { past: 'Past years', live: 'Live forecast', fb: 'On average',
+      months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
+      soon: d => `The real forecast will appear here from ${d}.`,
+      yearLine: y => `2 July ${y.year}: ${r(y.tmax)}° in the afternoon, ${r(y.tmin)}° at night, ${y.rain < 0.2 ? 'no rain' : fmt(y.rain) + ' mm of rain'}, ${r(y.sun)} h of sunshine, wind up to ${r(y.wind)} km/h.`,
+      sum: (n, dry, avg) => `Over the last ${n} years it stayed dry ${dry} times out of ${n}, at ${avg}° on average in the afternoon.`,
+      hourLine: h => `At ${h.h}:00: ${r(h.t)}°, ${r(h.pp)}% chance of rain, wind ${r(h.wind)} km/h.`,
+      sat: d => `Saturday 3 July (brunch): ${r(d.tmin)}° to ${r(d.tmax)}°, ${r(d.pp)}% chance of rain.`,
+      ev: { 15: 'Ceremony', 17: 'Drinks', 20: 'Dinner' },
+      fallback: 'In early July on the Rhuys peninsula, expect around 23° in the afternoon and 14° at night on average.',
+      after: 'The big day has come and gone: thank you all!' }
+  };
+  const r = v => Math.round(v), fmt = v => (Math.round(v * 10) / 10).toString().replace('.', lang() === 'fr' ? ',' : '.');
+  const L = () => W[lang()];
+  const wedding = new Date(WEDDING_DATE);
+  const daysLeft = (wedding - Date.now()) / 864e5;
+  const liveFrom = new Date(wedding.getTime() - 14 * 864e5);
+  const dateTxt = d => lang() === 'fr' ? `${d.getDate()} ${L().months[d.getMonth()]} ${d.getFullYear()}` : `${d.getDate()} ${L().months[d.getMonth()]} ${d.getFullYear()}`;
+  let mode, data, sel;
+
+  function icon(code, wet) {
+    const sun = '<circle class="wx-ic-sun" cx="16" cy="14" r="6"/><g class="wx-ic-ray" stroke-width="2" stroke-linecap="round"><path d="M16 3v3M16 22v3M5 14h3M24 14h3M8.2 6.2l2.1 2.1M21.7 19.7l2.1 2.1M8.2 21.8l2.1-2.1M21.7 8.3l2.1-2.1"/></g>';
+    const cloud = c => `<path class="${c}" d="M9 26h15a5 5 0 0 0 0-10 7 7 0 0 0-13.4-1.8A5.5 5.5 0 0 0 9 26z"/>`;
+    const small = '<circle class="wx-ic-sun" cx="11" cy="11" r="5"/><g class="wx-ic-ray" stroke-width="1.8" stroke-linecap="round"><path d="M11 2.5v2M2.5 11h2M5 5l1.4 1.4M17 5l-1.4 1.4"/></g>';
+    const rain = '<g class="wx-ic-rain" stroke-width="2" stroke-linecap="round"><path d="M11 27l-1.5 3M17 27l-1.5 3M23 27l-1.5 3"/></g>';
+    let g;
+    if (code >= 95) g = cloud('wx-ic-cloud2') + '<path class="wx-ic-bolt" d="M17 24l-4 6h3l-1 4 5-7h-3l1-3z"/>';
+    else if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82) || wet) g = cloud('wx-ic-cloud2').replace('26h', '24h').replace('0 0 9 26', '0 0 9 24') + rain;
+    else if (code === 45 || code === 48) g = cloud('wx-ic-cloud') + '<g class="wx-ic-rain" stroke-width="2" stroke-linecap="round" opacity=".5"><path d="M6 29h20M9 32h14"/></g>';
+    else if (code >= 3) g = cloud('wx-ic-cloud2');
+    else if (code === 2) g = small + cloud('wx-ic-cloud');
+    else g = sun;
+    return `<svg viewBox="0 0 32 34" aria-hidden="true">${g}</svg>`;
+  }
+
+  function render() {
+    if (daysLeft < -1.5) { chip.textContent = ''; body.innerHTML = `<p>${L().after}</p>`; return; }
+    if (mode === 'forecast') {
+      chip.className = 'wx-chip live'; chip.textContent = L().live;
+      const tiles = data.hours.map((h, i) => `<button type="button" class="wx-tile" data-i="${i}" aria-pressed="${i === sel}"><small>${h.h}:00</small>${icon(h.code, h.pp >= 60)}<b>${r(h.t)}°</b><small>${r(h.pp)} %</small><span class="ev">${L().ev[h.h] || ''}</span></button>`).join('');
+      body.innerHTML = `<div class="wx-tiles">${tiles}</div><p class="wx-detail">${L().hourLine(data.hours[sel])}</p>${data.sat ? `<p class="wx-sum">${L().sat(data.sat)}</p>` : ''}`;
+    } else if (mode === 'climate') {
+      chip.className = 'wx-chip'; chip.textContent = L().past;
+      const n = data.length, dry = data.filter(y => y.rain < 0.2).length, avg = r(data.reduce((s, y) => s + y.tmax, 0) / n);
+      const tiles = data.map((y, i) => `<button type="button" class="wx-tile" data-i="${i}" aria-pressed="${i === sel}"><small>${y.year}</small>${icon(y.code, y.rain >= 2)}<b>${r(y.tmax)}°</b><small>${y.rain < 0.2 ? '0 mm' : fmt(y.rain) + ' mm'}</small></button>`).join('');
+      body.innerHTML = `<div class="wx-tiles">${tiles}</div><p class="wx-detail">${L().yearLine(data[sel])}</p><p class="wx-sum">${L().sum(n, dry, avg)} ${L().soon(dateTxt(liveFrom))}</p>`;
+    } else {
+      chip.className = 'wx-chip'; chip.textContent = L().fb;
+      body.innerHTML = `<p class="wx-detail">${L().fallback}</p><p class="wx-sum">${L().soon(dateTxt(liveFrom))}</p>`;
+    }
+    body.querySelectorAll('.wx-tile').forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; render(); }));
+  }
+
+  async function load() {
+    try {
+      if (daysLeft <= 14 && daysLeft > -1.5) {
+        mode = 'forecast';
+        const u = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&start_date=2027-07-02&end_date=2027-07-03`;
+        const j = await (await fetch(u)).json();
+        const H = j.hourly, hours = [];
+        H.time.forEach((t, i) => { const h = +t.slice(11, 13); if (t.startsWith('2027-07-02') && h >= 14 && h <= 23) hours.push({ h, t: H.temperature_2m[i], pp: H.precipitation_probability[i] ?? 0, code: H.weather_code[i], wind: H.wind_speed_10m[i] }); });
+        if (!hours.length) throw new Error('no hours');
+        const D = j.daily, k = D.time.indexOf('2027-07-03');
+        data = { hours, sat: k >= 0 ? { tmin: D.temperature_2m_min[k], tmax: D.temperature_2m_max[k], pp: D.precipitation_probability_max[k] ?? 0 } : null };
+        sel = Math.max(0, hours.findIndex(h => h.h === 15));
+      } else if (daysLeft > 14) {
+        mode = 'climate';
+        const now = new Date(), end = now.getMonth() > 6 || (now.getMonth() === 6 && now.getDate() > 8) ? now.getFullYear() : now.getFullYear() - 1;
+        const start = end - 9;
+        const u = `https://archive-api.open-meteo.com/v1/archive?latitude=${LAT}&longitude=${LON}&start_date=${start}-07-02&end_date=${end}-07-02&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,wind_speed_10m_max&timezone=Europe%2FParis`;
+        const j = await (await fetch(u)).json();
+        const D = j.daily;
+        data = [];
+        D.time.forEach((t, i) => { if (t.endsWith('-07-02') && D.temperature_2m_max[i] != null) data.push({ year: +t.slice(0, 4), code: D.weather_code[i], tmax: D.temperature_2m_max[i], tmin: D.temperature_2m_min[i], rain: D.precipitation_sum[i] || 0, sun: (D.sunshine_duration[i] || 0) / 3600, wind: D.wind_speed_10m_max[i] || 0 }); });
+        if (!data.length) throw new Error('no years');
+        sel = data.length - 1;
+      }
+    } catch (e) { mode = 'fallback'; }
+    render();
+  }
+  document.addEventListener('langchange', () => { if (mode) render(); });
+  load();
+})();
+
+// ---------- Illustrated map: pick a place to see its details ----------
+(function () {
+  const wrap = document.querySelector('.map-wrap');
+  if (!wrap) return;
+  function pick(k) {
+    wrap.querySelectorAll('.gm-pin').forEach(p => p.classList.toggle('on', p.dataset.place === k));
+    wrap.querySelectorAll('.map-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.place === k));
+    wrap.querySelectorAll('.gm-info').forEach(d => { d.hidden = d.dataset.info !== k; });
+  }
+  wrap.querySelectorAll('.map-btn, .gm-pin').forEach(el => {
+    el.addEventListener('click', () => pick(el.dataset.place));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(el.dataset.place); } });
+  });
+  pick('church');
+})();
+
+// Edit mode: open the site with #edition at the end of the address.
+// Click any text to change it, then download the updated file and upload it to GitHub as index.html.
+(function () {
+  if (location.hash !== '#edition') return;
+  const root = document.documentElement;
+  const SEL = 'h1, .hero .eyebrow, .hero .date, main h2, main h3, main h4, main p, main .eyebrow, main summary, main time, main li, main .day-date, .hero .wk-chip, footer, nav .links a, #email';
+  root.classList.add('editing');
+  root.dataset.lang = 'both';
+  const editable = [...document.querySelectorAll(SEL)].filter(el => !el.closest('.contact button, #map, #wxBody, .map-legend'));
+  editable.forEach(el => { el.contentEditable = 'true'; el.spellcheck = true; });
+  document.querySelectorAll('main details').forEach(d => { d.open = true; d.dataset.wasClosed = '1'; });
+
+  let dirty = false;
+  document.addEventListener('input', () => { dirty = true; });
+  // links and FAQ questions should not react to clicks while editing
+  document.addEventListener('click', e => { if (e.target.closest('nav a, summary')) e.preventDefault(); }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === ' ' && e.target.closest('summary')) { e.preventDefault(); document.execCommand('insertText', false, ' '); }
+    if (e.key === 'Enter' && e.target.closest('h1, h2, h3, h4, summary, time, nav, .eyebrow, .date')) e.preventDefault();
+  }, true);
+  // paste as plain text only
+  document.addEventListener('paste', e => {
+    if (!e.target.closest('[contenteditable="true"]')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, (e.clipboardData || window.clipboardData).getData('text/plain'));
+  });
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  const bar = document.createElement('div');
+  bar.className = 'editbar';
+  bar.innerHTML = `<div class="in">
+    <p><strong>Mode édition.</strong> Cliquez sur n'importe quel texte pour le modifier. Les versions FR et EN sont affichées côte à côte : pensez à changer les deux.</p>
+    <div class="btns"><button type="button" id="saveEdits">Télécharger le fichier modifié</button><button type="button" class="ghost" id="quitEdits">Quitter</button></div>
+    <p class="msg" id="editMsg" hidden></p></div>`;
+  document.body.appendChild(bar);
+
+  function cleanHTML() {
+    const clone = root.cloneNode(true);
+    clone.classList.remove('editing');
+    if (!clone.classList.length) clone.removeAttribute('class');
+    clone.removeAttribute('data-lang');
+    clone.setAttribute('lang', 'en');
+    clone.querySelectorAll('.editbar').forEach(el => el.remove());
+    clone.querySelectorAll('[contenteditable]').forEach(el => { el.removeAttribute('contenteditable'); el.removeAttribute('spellcheck'); });
+    clone.querySelectorAll('details[data-was-closed]').forEach(d => { d.removeAttribute('open'); d.removeAttribute('data-was-closed'); });
+    clone.querySelectorAll('.layer, #junkMove').forEach(el => el.removeAttribute('style'));
+    clone.querySelectorAll('[aria-pressed]').forEach(el => el.removeAttribute('aria-pressed'));
+    const cd = clone.querySelector('#countdown'); if (cd) cd.innerHTML = '';
+    clone.querySelectorAll('.gm-pin.on').forEach(p => p.classList.remove('on'));
+    clone.querySelectorAll('.gm-info').forEach(d => { if (d.dataset.info === 'church') d.removeAttribute('hidden'); else d.setAttribute('hidden', ''); });
+    const wb = clone.querySelector('#wxBody'); if (wb) wb.innerHTML = '<p class="soon"><span class="en">Loading the weather…</span><span class="fr">Chargement de la météo…</span></p>';
+    const wc = clone.querySelector('#wxChip'); if (wc) { wc.textContent = ''; wc.className = 'wx-chip'; }
+    const body = clone.querySelector('body'); if (body) body.removeAttribute('style');
+    return '<!doctype html>\n' + clone.outerHTML + '\n';
+  }
+  document.getElementById('saveEdits').addEventListener('click', () => {
+    const blob = new Blob([cleanHTML()], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'index.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    dirty = false;
+    const m = document.getElementById('editMsg');
+    m.textContent = 'Fichier index.html téléchargé. Sur GitHub : Add file › Upload files, déposez-le, puis Commit changes. Le site se met à jour en une à deux minutes.';
+    m.hidden = false;
+  });
+  document.getElementById('quitEdits').addEventListener('click', () => {
+    if (dirty && !document.getElementById('quitEdits').dataset.confirm) {
+      const q = document.getElementById('quitEdits');
+      q.dataset.confirm = '1'; q.textContent = 'Quitter sans enregistrer ?';
+      return;
+    }
+    dirty = false;
+    location.href = location.pathname;
+  });
+})();
+</script>
+
+
+
+</body></html>
