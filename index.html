@@ -177,6 +177,12 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 .wx-tile .ev { color: var(--sail); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; min-height: 1em; }
 .wx-tile svg { width: 30px; height: 30px; }
 .wx-detail { margin: .8rem 0 .3rem; font-size: 1rem; }
+.wx-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; max-width: 34rem; }
+.wx-stat { display: grid; justify-items: center; gap: .2rem; padding: .9rem .4rem .8rem; background: var(--surface); font-family: var(--ui); text-align: center; }
+.wx-stat svg { width: 34px; height: 34px; }
+.wx-stat b { font-size: 1.5rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.wx-stat small { color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+.wx-stats + .wx-sum { margin-top: .8rem; }
 .wx-sum { margin: 0; font-size: .92rem; color: var(--muted); }
 .wx-ic-sun { fill: #e6a531; } .wx-ic-ray { stroke: #e6a531; } .wx-ic-cloud { fill: #b9c6d4; } .wx-ic-cloud2 { fill: #8fa1b5; } .wx-ic-rain { stroke: #4f7fb8; } .wx-ic-bolt { fill: #e6a531; }
 
@@ -638,18 +644,18 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
     <div class="gm-infos">
       <div class="gm-info" data-info="church">
         <p><strong>Abbatiale de Saint-Gildas-de-Rhuys</strong> · <span class="en">ceremony at 15:00</span><span class="fr">cérémonie à 15:00</span></p>
-        <p class="en">On the ocean side of the Rhuys peninsula. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Directions ↗</a></p>
-        <p class="fr">Côté océan, sur la presqu'île de Rhuys. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Itinéraire ↗</a></p>
+        <p class="en">On the ocean side of the Rhuys peninsula. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys" target="_blank" rel="noopener">Directions ↗</a></p>
+        <p class="fr">Côté océan, sur la presqu'île de Rhuys. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys" target="_blank" rel="noopener">Itinéraire ↗</a></p>
       </div>
       <div class="gm-info" data-info="domaine" hidden>
         <p><strong>Domaine du Manoir de Randrecard</strong> · <span class="en">drinks 17:30, dinner 20:30</span><span class="fr">vin d'honneur 17:30, dîner 20:30</span></p>
-        <p class="en">In Treffléan, east of Vannes. From the church, the road goes around the Gulf via Sarzeau and Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.5008,-2.8367&amp;destination=47.6733,-2.632" target="_blank" rel="noopener">Directions from the church ↗</a></p>
-        <p class="fr">À Treffléan, à l'est de Vannes. Depuis l'église, la route contourne le golfe par Sarzeau et Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.5008,-2.8367&amp;destination=47.6733,-2.632" target="_blank" rel="noopener">Itinéraire depuis l'église ↗</a></p>
+        <p class="en">In Treffléan, east of Vannes. From the church, the road goes around the Gulf via Sarzeau and Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys&amp;destination=Manoir+de+Randrecard%2C+Randrecard%2C+56250+Treffl%C3%A9an" target="_blank" rel="noopener">Directions from the church ↗</a></p>
+        <p class="fr">À Treffléan, à l'est de Vannes. Depuis l'église, la route contourne le golfe par Sarzeau et Theix. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys&amp;destination=Manoir+de+Randrecard%2C+Randrecard%2C+56250+Treffl%C3%A9an" target="_blank" rel="noopener">Itinéraire depuis l'église ↗</a></p>
       </div>
       <div class="gm-info" data-info="station" hidden>
         <p><strong><span class="en">Vannes station</span><span class="fr">Gare de Vannes</span></strong> · TGV Paris-Montparnasse</p>
-        <p class="en">About 40 minutes by car to the church, or by bus on line 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.6653,-2.752&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Directions to the church ↗</a></p>
-        <p class="fr">Environ 40 minutes en voiture jusqu'à l'église, ou le bus ligne 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=47.6653,-2.752&amp;destination=47.5008,-2.8367" target="_blank" rel="noopener">Itinéraire vers l'église ↗</a></p>
+        <p class="en">About 40 minutes by car to the church, or by bus on line 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare+de+Vannes%2C+56000+Vannes&amp;destination=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys" target="_blank" rel="noopener">Directions to the church ↗</a></p>
+        <p class="fr">Environ 40 minutes en voiture jusqu'à l'église, ou le bus ligne 24. <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Gare+de+Vannes%2C+56000+Vannes&amp;destination=Abbatiale+de+Saint-Gildas-de-Rhuys%2C+Place+Monseigneur+Ropert%2C+56730+Saint-Gildas-de-Rhuys" target="_blank" rel="noopener">Itinéraire vers l'église ↗</a></p>
       </div>
     </div>
   </div>
@@ -805,27 +811,29 @@ btn.addEventListener('click', () => {
 })();
 
 
-// ---------- Weather: past years on 2 July until mid-June 2027, then the live forecast ----------
+// ---------- Weather: early-July averages until mid-June 2027, then the live forecast ----------
 (function () {
   const LAT = 47.5008, LON = -2.8367;               // Saint-Gildas-de-Rhuys
   const body = document.getElementById('wxBody'), chip = document.getElementById('wxChip');
   if (!body) return;
   const W = {
-    fr: { past: 'Les années passées', live: 'Prévisions en direct', fb: 'En moyenne',
+    fr: { past: 'Moyennes début juillet', live: 'Prévisions en direct', fb: 'Moyennes début juillet',
+      noon: "l'après-midi", night: 'la nuit', sunh: 'h de soleil par jour',
+      avgNote: "Moyennes relevées à Saint-Gildas-de-Rhuys autour du 2 juillet, ces dix dernières années.",
+      fbNote: 'Moyennes de saison, valeurs approximatives.',
       months: ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
       soon: d => `Les vraies prévisions s'afficheront ici à partir du ${d}.`,
-      yearLine: y => `Le 2 juillet ${y.year} : ${r(y.tmax)}° l'après-midi, ${r(y.tmin)}° la nuit, ${y.rain < 0.2 ? 'pas de pluie' : fmt(y.rain) + ' mm de pluie'}, ${r(y.sun)} h de soleil, vent jusqu'à ${r(y.wind)} km/h.`,
-      sum: (n, dry, avg) => `Sur les ${n} dernières années, il n'a pas plu ${dry} fois sur ${n}, avec ${avg}° en moyenne l'après-midi.`,
       hourLine: h => `À ${h.h}:00 : ${r(h.t)}°, ${r(h.pp)} % de risque de pluie, vent ${r(h.wind)} km/h.`,
       sat: d => `Samedi 3 juillet (brunch) : de ${r(d.tmin)}° à ${r(d.tmax)}°, ${r(d.pp)} % de risque de pluie.`,
       ev: { 15: 'Cérémonie', 17: "Vin d'honneur", 20: 'Dîner' },
       fallback: "Début juillet sur la presqu'île de Rhuys, comptez en moyenne autour de 23° l'après-midi et 14° la nuit.",
       after: 'Le grand jour est passé : merci à tous !' },
-    en: { past: 'Past years', live: 'Live forecast', fb: 'On average',
+    en: { past: 'Early-July averages', live: 'Live forecast', fb: 'Early-July averages',
+      noon: 'in the afternoon', night: 'at night', sunh: 'h of sunshine a day',
+      avgNote: 'Averages recorded in Saint-Gildas-de-Rhuys around 2 July over the last ten years.',
+      fbNote: 'Seasonal averages, approximate values.',
       months: ['January','February','March','April','May','June','July','August','September','October','November','December'],
       soon: d => `The real forecast will appear here from ${d}.`,
-      yearLine: y => `2 July ${y.year}: ${r(y.tmax)}° in the afternoon, ${r(y.tmin)}° at night, ${y.rain < 0.2 ? 'no rain' : fmt(y.rain) + ' mm of rain'}, ${r(y.sun)} h of sunshine, wind up to ${r(y.wind)} km/h.`,
-      sum: (n, dry, avg) => `Over the last ${n} years it stayed dry ${dry} times out of ${n}, at ${avg}° on average in the afternoon.`,
       hourLine: h => `At ${h.h}:00: ${r(h.t)}°, ${r(h.pp)}% chance of rain, wind ${r(h.wind)} km/h.`,
       sat: d => `Saturday 3 July (brunch): ${r(d.tmin)}° to ${r(d.tmax)}°, ${r(d.pp)}% chance of rain.`,
       ev: { 15: 'Ceremony', 17: 'Drinks', 20: 'Dinner' },
@@ -861,14 +869,16 @@ btn.addEventListener('click', () => {
       chip.className = 'wx-chip live'; chip.textContent = L().live;
       const tiles = data.hours.map((h, i) => `<button type="button" class="wx-tile" data-i="${i}" aria-pressed="${i === sel}"><small>${h.h}:00</small>${icon(h.code, h.pp >= 60)}<b>${r(h.t)}°</b><small>${r(h.pp)} %</small><span class="ev">${L().ev[h.h] || ''}</span></button>`).join('');
       body.innerHTML = `<div class="wx-tiles">${tiles}</div><p class="wx-detail">${L().hourLine(data.hours[sel])}</p>${data.sat ? `<p class="wx-sum">${L().sat(data.sat)}</p>` : ''}`;
-    } else if (mode === 'climate') {
-      chip.className = 'wx-chip'; chip.textContent = L().past;
-      const n = data.length, dry = data.filter(y => y.rain < 0.2).length, avg = r(data.reduce((s, y) => s + y.tmax, 0) / n);
-      const tiles = data.map((y, i) => `<button type="button" class="wx-tile" data-i="${i}" aria-pressed="${i === sel}"><small>${y.year}</small>${icon(y.code, y.rain >= 2)}<b>${r(y.tmax)}°</b><small>${y.rain < 0.2 ? '0 mm' : fmt(y.rain) + ' mm'}</small></button>`).join('');
-      body.innerHTML = `<div class="wx-tiles">${tiles}</div><p class="wx-detail">${L().yearLine(data[sel])}</p><p class="wx-sum">${L().sum(n, dry, avg)} ${L().soon(dateTxt(liveFrom))}</p>`;
     } else {
-      chip.className = 'wx-chip'; chip.textContent = L().fb;
-      body.innerHTML = `<p class="wx-detail">${L().fallback}</p><p class="wx-sum">${L().soon(dateTxt(liveFrom))}</p>`;
+      chip.className = 'wx-chip';
+      const climate = mode === 'climate';
+      chip.textContent = climate ? L().past : L().fb;
+      const avg = k => data.reduce((t, y) => t + y[k], 0) / data.length;
+      const v = climate ? { hi: avg('tmax'), lo: avg('tmin'), sun: avg('sun') } : { hi: 23, lo: 14, sun: 8 };
+      const moon = '<svg viewBox="0 0 32 34" aria-hidden="true"><path class="wx-ic-cloud2" d="M20 6a10 10 0 1 0 7 16A12 12 0 0 1 20 6z"/></svg>';
+      const stat = (ic, val, lab) => `<div class="wx-stat">${ic}<b>${val}</b><small>${lab}</small></div>`;
+      body.innerHTML = `<div class="wx-stats">${stat(icon(1), r(v.hi) + '°', L().noon)}${stat(moon, r(v.lo) + '°', L().night)}${stat(icon(0), (climate ? '' : '≈ ') + r(v.sun), L().sunh)}</div>`
+        + `<p class="wx-sum">${climate ? L().avgNote : L().fbNote} ${L().soon(dateTxt(liveFrom))}</p>`;
     }
     body.querySelectorAll('.wx-tile').forEach(b => b.addEventListener('click', () => { sel = +b.dataset.i; render(); }));
   }
@@ -889,11 +899,11 @@ btn.addEventListener('click', () => {
         mode = 'climate';
         const now = new Date(), end = now.getMonth() > 6 || (now.getMonth() === 6 && now.getDate() > 8) ? now.getFullYear() : now.getFullYear() - 1;
         const start = end - 9;
-        const u = `https://archive-api.open-meteo.com/v1/archive?latitude=${LAT}&longitude=${LON}&start_date=${start}-07-02&end_date=${end}-07-02&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,wind_speed_10m_max&timezone=Europe%2FParis`;
+        const u = `https://archive-api.open-meteo.com/v1/archive?latitude=${LAT}&longitude=${LON}&start_date=${start}-07-01&end_date=${end}-07-03&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunshine_duration,wind_speed_10m_max&timezone=Europe%2FParis`;
         const j = await (await fetch(u)).json();
         const D = j.daily;
         data = [];
-        D.time.forEach((t, i) => { if (t.endsWith('-07-02') && D.temperature_2m_max[i] != null) data.push({ year: +t.slice(0, 4), code: D.weather_code[i], tmax: D.temperature_2m_max[i], tmin: D.temperature_2m_min[i], rain: D.precipitation_sum[i] || 0, sun: (D.sunshine_duration[i] || 0) / 3600, wind: D.wind_speed_10m_max[i] || 0 }); });
+        D.time.forEach((t, i) => { if (/-07-0[123]$/.test(t) && D.temperature_2m_max[i] != null) data.push({ year: +t.slice(0, 4), code: D.weather_code[i], tmax: D.temperature_2m_max[i], tmin: D.temperature_2m_min[i], rain: D.precipitation_sum[i] || 0, sun: (D.sunshine_duration[i] || 0) / 3600, wind: D.wind_speed_10m_max[i] || 0 }); });
         if (!data.length) throw new Error('no years');
         sel = data.length - 1;
       }
