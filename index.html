@@ -162,8 +162,8 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 .wk-chip.main { border-color: var(--sail); }
 .wk-chip.main b { color: var(--sail); }
 
-/* weather panel under the drawing */
-.wx { padding-block: .5rem 2rem; text-align: left; }
+/* weather panel, just above the FAQ */
+.wx { padding-block: 3.2rem; text-align: left; }
 .wx-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .8rem; }
 .wx-head h3 { margin: 0; }
 .wx-chip { font-family: var(--ui); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -187,16 +187,8 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 .wx-ic-sun { fill: #e6a531; } .wx-ic-ray { stroke: #e6a531; } .wx-ic-cloud { fill: #b9c6d4; } .wx-ic-cloud2 { fill: #8fa1b5; } .wx-ic-rain { stroke: #4f7fb8; } .wx-ic-bolt { fill: #e6a531; }
 
 /* weekend cards */
-.days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; margin-top: 1.6rem; }
-@media (max-width: 640px) { .days { grid-template-columns: 1fr; } }
-.day { background: var(--surface); padding: 1.6rem; border-top: 3px solid var(--stripe); min-width: 0; }
-.day.main { border-top-color: var(--sail); }
 .day-date { font-family: var(--ui); font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: .3rem; }
 .day-date b { font-family: var(--display); font-size: 2.6rem; font-weight: 500; letter-spacing: 0; color: var(--fg); vertical-align: -.25em; margin: 0 .1rem; }
-.day.main .day-date b { color: var(--sail); }
-.day h3 { font-family: var(--display); font-size: 1.7rem; letter-spacing: 0; text-transform: none; color: var(--fg); margin: 0 0 .5rem; font-weight: 500; }
-.day ul { margin: .4rem 0 0; padding-left: 1.1rem; display: grid; gap: .5rem; font-size: 1rem; }
-.day p { font-size: 1rem; }
 
 /* map */
 .map-wrap { margin-top: 2.4rem; }
@@ -263,14 +255,40 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 .btn:hover { background: var(--fg); color: var(--bg); }
 .btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .rsvp-q { margin-top: .4rem; margin-bottom: .2rem; }
+
+/* centred layout */
+section .wrap > .eyebrow, section .wrap > h2 { text-align: center; }
+section .wrap > p { margin-left: auto; margin-right: auto; text-align: center; }
+.timeline { width: min(100%, 34rem); margin-left: auto; margin-right: auto; }
+.tl-day { text-align: center; margin: 0 0 1.2rem; }
+.tl-day b { color: var(--sail); }
+.timeline + .tl-day { margin-top: 2.4rem; }
+.timeline .event:last-child { padding-bottom: .6rem; }
+.wx .wrap { text-align: center; }
+.wx-head { justify-content: center; flex-direction: column; align-items: center; }
+.wx-stats { margin: 0 auto; }
+.wx-sum { margin-left: auto; margin-right: auto; max-width: 60ch; }
+#venue .grid > div { text-align: center; }
+#venue .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { #venue .grid { grid-template-columns: minmax(0, 34rem); justify-content: center; } }
+#venue .grid > div p { margin-left: auto; margin-right: auto; }
+.map-legend { justify-content: center; }
+.gm-infos { text-align: center; }
+.lg-tips { margin-left: auto; margin-right: auto; text-align: center; border-left: 0; border-top: 3px solid var(--sail); }
+.lg-filters { justify-content: center; }
+.faq details { max-width: 760px; margin-left: auto; margin-right: auto; }
+.faq-fun { text-align: center; }
+.gm-info p { margin-left: auto; margin-right: auto; }
+.faq summary { justify-content: center; text-align: center; }
+.faq summary::after { flex: none; }
+.faq details p { margin-left: auto; margin-right: auto; text-align: center; }
 </style>
 </head>
 <body>
 <nav aria-label="Sections"><div class="wrap navbar">
   <div class="links">
     <a href="#story"><span class="en">Our story</span><span class="fr">Notre histoire</span></a>
-    <a href="#day"><span class="en">The day</span><span class="fr">Le jour J</span></a>
-    <a href="#weekend"><span class="en">Weekend</span><span class="fr">Week-end</span></a>
+    <a href="#day"><span class="en">Weekend</span><span class="fr">Le week-end</span></a>
     <a href="#venue"><span class="en">Venue</span><span class="fr">Lieux</span></a>
     <a href="#stay"><span class="en">Stay</span><span class="fr">Hébergement</span></a>
     <a href="#dress"><span class="en">Dress code</span><span class="fr">Tenue</span></a>
@@ -506,15 +524,6 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 
     <svg class="paper" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"></rect></svg>
   </div>
-  <section class="wx" id="wx" aria-live="polite">
-    <div class="wrap">
-      <div class="wx-head">
-        <h3><span class="en">Weather on 2 July</span><span class="fr">La météo du 2 juillet</span></h3>
-        <span class="wx-chip" id="wxChip"></span>
-      </div>
-      <div class="wx-body" id="wxBody"><p class="soon"><span class="en">Loading the weather…</span><span class="fr">Chargement de la météo…</span></p></div>
-    </div>
-  </section>
   <div class="stripes" aria-hidden="true"></div>
 </header>
 
@@ -535,8 +544,9 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 </div></section>
 
 <section id="day"><div class="wrap">
-  <div class="eyebrow"><span class="en">Order of the day</span><span class="fr">Déroulé de la journée</span></div>
-  <h2><span class="en">The big day</span><span class="fr">Le jour J</span></h2>
+  <div class="eyebrow"><span class="en">Schedule</span><span class="fr">Déroulé</span></div>
+  <h2><span class="en">The weekend</span><span class="fr">Le week-end</span></h2>
+  <div class="day-date tl-day"><span class="en">Friday</span><span class="fr">Vendredi</span> <b>2</b> <span class="en">July</span><span class="fr">juillet</span></div>
   <div class="timeline">
     <div class="event"><time>15:00</time><div>
       <h4><span class="en">Church ceremony</span><span class="fr">Cérémonie religieuse</span></h4>
@@ -550,26 +560,13 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
       <h4><span class="en">Dinner at the Domaine de Randrecard</span><span class="fr">Dîner au Domaine de Randrecard</span></h4>
     </div></div>
   </div>
-</div></section>
-
-<section id="weekend"><div class="wrap">
-  <div class="eyebrow"><span class="en">Friday &amp; Saturday</span><span class="fr">Vendredi &amp; samedi</span></div>
-  <h2><span class="en">The weekend</span><span class="fr">Le week-end</span></h2>
-  <p class="en">We're getting married on a <strong>Friday</strong>, and the party carries on with a <strong>brunch on Saturday</strong>. If you can, stay for the weekend!</p>
-  <p class="fr">Nous nous marions un <strong>vendredi</strong>, et la fête continue avec un <strong>brunch le samedi</strong>. Si vous le pouvez, restez le week-end !</p>
-  <div class="days">
-    <article class="day main">
-      <div class="day-date"><span class="en">Friday</span><span class="fr">Vendredi</span> <b>2</b> <span class="en">July</span><span class="fr">juillet</span></div>
-      <h3><span class="en">The wedding</span><span class="fr">Le mariage</span></h3>
-      <p class="en">Ceremony at 15:00 at the Abbatiale de Saint-Gildas-de-Rhuys, then drinks and dinner at the Domaine de Randrecard.</p>
-      <p class="fr">Cérémonie à 15:00 à l'abbatiale de Saint-Gildas-de-Rhuys, puis vin d'honneur et dîner au Domaine de Randrecard.</p>
-    </article>
-    <article class="day main">
-      <div class="day-date"><span class="en">Saturday</span><span class="fr">Samedi</span> <b>3</b> <span class="en">July</span><span class="fr">juillet</span></div>
-      <h3>Brunch</h3>
-      <p class="en">We'll meet again the next day for a brunch all together. <span class="soon">Place and time coming soon!</span></p>
-      <p class="fr">On se retrouve le lendemain pour un brunch tous ensemble. <span class="soon">Lieu et horaire à venir !</span></p>
-    </article>
+  <div class="day-date tl-day"><span class="en">Saturday</span><span class="fr">Samedi</span> <b>3</b> <span class="en">July</span><span class="fr">juillet</span></div>
+  <div class="timeline">
+    <div class="event feature"><time>12:30</time><div>
+      <h4>Brunch</h4>
+      <p class="en soon">Venue to be announced</p>
+      <p class="fr soon">Lieu à venir</p>
+    </div></div>
   </div>
 </div></section>
 
@@ -591,8 +588,8 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
     </div>
     <div>
       <h3><span class="en">Getting there</span><span class="fr">Venir</span></h3>
-      <p class="en">The nearest station is <strong>Vannes</strong>, about 2h30 from Paris-Montparnasse by TGV. From there, Saint-Gildas-de-Rhuys is around 40 minutes by car, or by bus on <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">line 24</a>.</p>
-      <p class="fr">La gare la plus proche est <strong>Vannes</strong>, à environ 2h30 de Paris-Montparnasse en TGV. Comptez ensuite une quarantaine de minutes en voiture jusqu'à Saint-Gildas-de-Rhuys, ou prenez le bus <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">ligne 24</a>.</p>
+      <p class="en">The nearest station is <strong>Vannes</strong>, about 2h30 from Paris-Montparnasse by TGV. From there, Saint-Gildas-de-Rhuys is around 40 minutes by car, or by bus on <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">line&nbsp;24</a>.</p>
+      <p class="fr">La gare la plus proche est <strong>Vannes</strong>, à environ 2h30 de Paris-Montparnasse en TGV. Comptez ensuite une quarantaine de minutes en voiture jusqu'à Saint-Gildas-de-Rhuys, ou prenez le bus <a href="https://www.saint-gildas-de-rhuys.fr/ligne-de-bus-n-24/" target="_blank" rel="noopener">ligne&nbsp;24</a>.</p>
     </div>
   </div>
   <div class="map-wrap">
@@ -1128,11 +1125,21 @@ nav .links { display: flex; gap: 1.4rem; overflow-x: auto; padding-block: .8rem;
 <section id="dress"><div class="wrap">
   <div class="eyebrow"><span class="en">What to wear</span><span class="fr">Que porter</span></div>
   <h2><span class="en">Dress code</span><span class="fr">Tenue</span></h2>
-  <p class="en">Please choose an outfit suited to a church ceremony. To let Charlotte's bridesmaids shine, we kindly ask the ladies to avoid burgundy as far as possible. Gentlemen, be at your most dapper for this unforgettable day!</p>
-  <p class="fr">Merci de prévoir une tenue adaptée à la cérémonie religieuse. Pour mettre à l'honneur les demoiselles d'honneur de Charlotte, nous vous demandons, Mesdames, d'éviter autant que possible le rouge bordeaux. Messieurs, soyez plus chics que jamais pour ce jour inoubliable !</p>
-  <p class="en">Breton evenings by the sea turn cool quickly, so bring a jacket or shawl for after dark.</p>
-  <p class="fr">Les soirées bretonnes au bord de la mer fraîchissent vite : prévoyez une veste ou un châle pour la nuit.</p>
+  <p class="en">Please choose an outfit suited to a church ceremony. To let Charlotte's bridesmaids shine, we kindly ask the ladies to avoid red and burgundy as far as possible. Gentlemen, be at your most dapper for this unforgettable day!</p>
+  <p class="fr">Merci de prévoir une tenue adaptée à la cérémonie religieuse. Pour mettre à l'honneur les demoiselles d'honneur de Charlotte, nous vous demandons, Mesdames, d'éviter autant que possible le rouge et le bordeaux. Messieurs, soyez plus chics que jamais pour ce jour inoubliable !</p>
+  <p class="en">Breton evenings by the sea turn cool quickly!</p>
+  <p class="fr">Les soirées bretonnes au bord de la mer fraîchissent vite !</p>
 </div></section>
+
+<section class="wx" id="wx" aria-live="polite">
+    <div class="wrap">
+      <div class="wx-head">
+        <h3><span class="en">Weather on 2 July</span><span class="fr">La météo du 2 juillet</span></h3>
+        <span class="wx-chip" id="wxChip"></span>
+      </div>
+      <div class="wx-body" id="wxBody"><p class="soon"><span class="en">Loading the weather…</span><span class="fr">Chargement de la météo…</span></p></div>
+    </div>
+  </section>
 
 <section id="faq" class="faq"><div class="wrap">
   <div class="eyebrow"><span class="en">Good to know</span><span class="fr">Bon à savoir</span></div>
